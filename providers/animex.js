@@ -1,103 +1,82 @@
-/**
- * AnimeX provider for Zangetsu
- * Source: https://animex.one
- * Version: 1.0.0
- */
+// AniStream — Anime source. Site: https://anistream.one
+// Catalog/details via graphql.animex.one; episodes & direct sources via
+// api.anistream.one (yuki for sub/dub, zuna as sub fallback).
 
-const GRAPHQL_URL = "https://graphql.animex.one/graphql";
-const EPISODES_BASE = "https://api.anistream.one/rest/api";
-const SOURCES_BASE = "https://pp.animex.one/rest/api";
-const SITE_ORIGIN = "https://animex.one";
+var SOURCE_ID =
+  typeof __SOURCE_ID !== "undefined" && __SOURCE_ID
+    ? String(__SOURCE_ID)
+    : "anistream";
 
-const API_HEADERS = {
-  "User-Agent": "Mozilla/5.0",
-  Origin: SITE_ORIGIN,
-  Referer: `${SITE_ORIGIN}/`,
-  Accept: "application/json",
-};
+var SITE = "https://anistream.one";
+var GRAPHQL_URL = "https://graphql.animex.one/graphql";
+var REST_BASE = "https://api.anistream.one/rest/api";
+var UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+  "(KHTML, like Gecko) Chrome/120.0 Safari/537.36";
 
-const CATALOG_QUERY = `
-  query CatalogAnime(
-    $filter: AnimeCatalogFilterInput
-    $sort: [AnimeSortInput!]
-    $limit: Int
-    $offset: Int
-  ) {
-    catalogAnime(filter: $filter, sort: $sort, limit: $limit, offset: $offset) {
-      items {
-        id
-        anilistId
-        titleRomaji
-        titleEnglish
-        coverImage
-        bannerImage
-        format
-        status
-        season
-        seasonYear
-        startDateYear
-        averageScore
-        isAdult
-        episodeCount
-        genres
-      }
-      hasNextPage
+function getInfo() {
+  return {
+    name: "AniStream",
+    lang: "en",
+    baseUrl: SITE,
+    logo: SITE + "/favicon.svg",
+    type: "anime",
+    version: "1.1.0",
+  };
+}
+
+function _req(url, opts) {
+  opts = opts || {};
+  var h = {
+    "User-Agent": UA,
+    Origin: SITE,
+    Referer: SITE + "/",
+    Accept: "application/json",
+  };
+  if (opts.headers) {
+    for (var k in opts.headers) {
+      if (opts.headers[k]) h[k] = opts.headers[k];
     }
   }
-`;
+  var fetchOpts = { headers: h };
+  if (opts.method) fetchOpts.method = opts.method;
+  if (opts.body) fetchOpts.body = opts.body;
+  return fetch(url, fetchOpts)
+    .then(function (r) {
+      return r.body || "";
+    })
+    .catch(function () {
+      return "";
+    });
+}
 
-const DETAIL_QUERY = `
-  query AnimeDetailBase($id: String, $anilistId: Int) {
-    anime(id: $id, anilistId: $anilistId) {
-      id
-      anilistId
-      malId
-      titleRomaji
-      titleEnglish
-      coverImage
-      bannerImage
-      backdropUrl
-      description
-      episodeCount
-      status
-      isAdult
-      duration
-      genres
-      format
-      seasonYear
-      season
-      averageScore
-      studios
+function _json(url, opts) {
+  return _req(url, opts).then(function (b) {
+    try {
+      return JSON.parse(b);
+    } catch (e) {
+      return null;
     }
-  }
-`;
-
-async function gql(query, variables = {}) {
-  const res = await fetch(GRAPHQL_URL, {
-    method: "POST",
-    headers: {
-      ...API_HEADERS,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ query, variables }),
   });
-  if (!res.ok) {
-    throw new Error(`AnimeX GraphQL error: HTTP ${res.status}`);
-  }
-  const json = await res.json();
-  if (json.errors && json.errors.length) {
-    throw new Error(json.errors[0].message || "GraphQL query failed");
-  }
-  return json.data;
 }
 
-function pickPoster(coverImage) {
-  if (!coverImage) return "";
+function _gql(query, variables) {
+  return _json(GRAPHQL_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: query, variables: variables || {} }),
+  }).then(function (j) {
+    return j && j.data ? j.data : null;
+  });
+}
+
+function _pickCover(coverImage) {
+  if (!coverImage) return null;
   if (typeof coverImage === "string") return coverImage;
-  return coverImage.extraLarge || coverImage.large || coverImage.medium || "";
+  return coverImage.extraLarge || coverImage.large || coverImage.medium || null;
 }
 
-function stripHtml(html) {
+function _stripHtml(html) {
   if (!html) return "";
   return String(html)
     .replace(/<br\s*\/?>/gi, "\n")
@@ -105,155 +84,240 @@ function stripHtml(html) {
     .trim();
 }
 
-async function search(query) {
-  const data = await gql(CATALOG_QUERY, {
-    filter: { query },
-    sort: [{ field: "POPULARITY", direction: "DESC" }],
-    limit: 24,
-    offset: 0,
-  });
+var CATALOG_QUERY =
+  "query CatalogAnime($filter: AnimeCatalogFilterInput, $sort: [AnimeSortInput!], $limit: Int, $offset: Int) {" +
+  " catalogAnime(filter: $filter, sort: $sort, limit: $limit, offset: $offset) {" +
+  "  items { id anilistId titleRomaji titleEnglish coverImage bannerImage format status season seasonYear startDateYear averageScore isAdult episodeCount genres }" +
+  " }" +
+  "}";
 
-  const items = data?.catalogAnime?.items || [];
-  return items.map((item) => ({
-    id: item.id,
-    title: item.titleEnglish || item.titleRomaji || item.id,
-    poster: pickPoster(item.coverImage),
-    anilistId: item.anilistId || undefined,
-    year: item.startDateYear || item.seasonYear || undefined,
-    type: item.format || "TV",
-  }));
-}
+var DETAIL_QUERY =
+  "query AnimeDetailBase($id: String, $anilistId: Int) {" +
+  " anime(id: $id, anilistId: $anilistId) {" +
+  "  id anilistId malId titleRomaji titleEnglish coverImage bannerImage backdropUrl" +
+  "  description episodeCount status isAdult duration genres format seasonYear season averageScore studios" +
+  " }" +
+  "}";
 
-async function getDetail(id) {
-  const [detailData, epRes] = await Promise.all([
-    gql(DETAIL_QUERY, { id }),
-    fetch(`${EPISODES_BASE}/episodes?id=${encodeURIComponent(id)}`, {
-      headers: API_HEADERS,
-    }),
-  ]);
-
-  if (!epRes.ok) {
-    throw new Error(`AnimeX episodes error: HTTP ${epRes.status}`);
-  }
-
-  const anime = detailData?.anime || {};
-  const rawEpisodes = await epRes.json();
-
-  const episodes = (Array.isArray(rawEpisodes) ? rawEpisodes : []).map(
-    (ep) => ({
-      id: `${id}::${ep.number}::${ep.hasSub ? "sub" : "dub"}`,
-      number: Number(ep.number),
-      title: ep.titles?.en || ep.titles?.["x-jat"] || `Episode ${ep.number}`,
-      image: ep.img || "",
-      description: ep.description || "",
-      isFiller: Boolean(ep.isFiller),
-      hasSub: Boolean(ep.hasSub),
-      hasDub: Boolean(ep.hasDub),
-    }),
-  );
-
+function _card(it) {
   return {
-    id: anime.id || id,
-    title: anime.titleEnglish || anime.titleRomaji || id,
-    poster: pickPoster(anime.coverImage),
-    banner: anime.backdropUrl || anime.bannerImage || "",
-    description: stripHtml(anime.description),
-    genres: anime.genres || [],
-    status: anime.status || "",
-    year: anime.seasonYear || undefined,
-    malId: anime.malId ? Number(anime.malId) : undefined,
-    anilistId: anime.anilistId ? Number(anime.anilistId) : undefined,
-    episodes,
+    id: it.id,
+    title: it.titleEnglish || it.titleRomaji || it.id,
+    cover: _pickCover(it.coverImage),
+    url: it.id,
+    type: "anime",
+    sourceId: SOURCE_ID,
+    year: it.startDateYear || it.seasonYear || null,
+    rating: it.averageScore ? Math.round(it.averageScore) / 10 : 0,
   };
 }
 
-async function fetchProviderSources(slug, epNum, audioType, providerId) {
-  const url =
-    `${SOURCES_BASE}/sources?id=${encodeURIComponent(slug)}` +
-    `&epNum=${encodeURIComponent(epNum)}` +
-    `&type=${encodeURIComponent(audioType)}` +
-    `&providerId=${encodeURIComponent(providerId)}`;
-
-  const res = await fetch(url, { headers: API_HEADERS });
-  if (!res.ok) return [];
-
-  const data = await res.json();
-  if (!data || !Array.isArray(data.sources) || data.sources.length === 0) {
-    return [];
-  }
-
-  const streamHeaders = data.headers || {};
-
-  const subtitles = (data.tracks || [])
-    .filter((t) => t.url && t.label && !t.url.includes("thumbnails.vtt"))
-    .map((t) => ({
-      url: t.url,
-      lang: t.lang || t.label.toLowerCase(),
-      label: t.label,
-      default: Boolean(t.default),
-    }));
-
-  return data.sources.map((src) => ({
-    url: src.url,
-    quality: src.quality || "auto",
-    server: providerId,
-    isM3U8:
-      src.type === "video/mpegurl" ||
-      (typeof src.url === "string" && src.url.includes(".m3u8")),
-    headers: streamHeaders,
-    subtitles,
-    chapters: data.chapters || [],
-  }));
+// ── Listings ─────────────────────────────────────────────────────────────────
+function _catalogList(sortField, limit) {
+  return _gql(CATALOG_QUERY, {
+    filter: {},
+    sort: [{ field: sortField, direction: "DESC" }],
+    limit: limit || 24,
+    offset: 0,
+  })
+    .then(function (data) {
+      var items = (data && data.catalogAnime && data.catalogAnime.items) || [];
+      return items.map(_card);
+    })
+    .catch(function () {
+      return [];
+    });
 }
 
-async function getStreams(episodeId, options = {}) {
-  const [slug, epNum, defaultType] = String(episodeId).split("::");
-  const audioType = options.type || defaultType || "sub";
-  const providers = options.providerId
-    ? [options.providerId]
-    : ["yuki", "sora"];
+function getHome(opts) {
+  return Promise.all([
+    _catalogList("POPULARITY", 24),
+    _catalogList("TRENDING", 24),
+  ])
+    .then(function (res) {
+      var rows = [];
+      if (res[1] && res[1].length)
+        rows.push({ title: "Trending", items: res[1] });
+      if (res[0] && res[0].length)
+        rows.push({ title: "Popular", items: res[0] });
+      return rows;
+    })
+    .catch(function () {
+      return [];
+    });
+}
 
-  const results = await Promise.all(
-    providers.map((p) =>
-      fetchProviderSources(slug, epNum, audioType, p).catch(() => []),
-    ),
-  );
+function popular(opts) {
+  return _catalogList("POPULARITY", 24);
+}
 
-  const streams = results.flat();
-  if (streams.length === 0) {
-    throw new Error(`No streams found for ${slug} ep ${epNum} (${audioType})`);
+function search(query, page, opts) {
+  var q = String(query || "").trim();
+  if (!q) return Promise.resolve([]);
+  var limit = 24;
+  var p = page && page > 0 ? page : 1;
+  return _gql(CATALOG_QUERY, {
+    filter: { query: q },
+    sort: [{ field: "POPULARITY", direction: "DESC" }],
+    limit: limit,
+    offset: (p - 1) * limit,
+  })
+    .then(function (data) {
+      var items = (data && data.catalogAnime && data.catalogAnime.items) || [];
+      return items.map(_card);
+    })
+    .catch(function () {
+      return [];
+    });
+}
+
+// ── Detail + episodes ────────────────────────────────────────────────────────
+function getDetail(url, opts) {
+  var slug = String(url || "").trim();
+  if (!slug) return Promise.reject(new Error("AniStream: empty id"));
+  return Promise.all([
+    _gql(DETAIL_QUERY, { id: slug }),
+    _json(REST_BASE + "/episodes?id=" + encodeURIComponent(slug)),
+  ]).then(function (res) {
+    var anime = (res[0] && res[0].anime) || {};
+    var rawEps = Array.isArray(res[1]) ? res[1] : [];
+    var episodes = [];
+    var subCount = 0;
+    var dubCount = 0;
+    for (var i = 0; i < rawEps.length; i++) {
+      var ep = rawEps[i];
+      if (!ep) continue;
+      if (ep.hasSub) subCount++;
+      if (ep.hasDub) dubCount++;
+      episodes.push({
+        id: slug + "|" + ep.number,
+        number: Number(ep.number),
+        title:
+          (ep.titles && (ep.titles.en || ep.titles["x-jat"])) ||
+          "Episode " + ep.number,
+        url: "anistream://" + slug + "|" + ep.number,
+      });
+    }
+    return {
+      id: anime.id || slug,
+      title: anime.titleEnglish || anime.titleRomaji || slug,
+      englishTitle: anime.titleEnglish || null,
+      cover: _pickCover(anime.coverImage),
+      url: slug,
+      description: _stripHtml(anime.description),
+      status: anime.status || "unknown",
+      genres: anime.genres || [],
+      studios: anime.studios || [],
+      type: "anime",
+      sourceId: SOURCE_ID,
+      year: anime.seasonYear || null,
+      malId: anime.malId ? Number(anime.malId) : null,
+      episodes: episodes,
+      subCount: subCount || episodes.length,
+      dubCount: dubCount,
+    };
+  });
+}
+
+function getEpisodes(url, opts) {
+  return getDetail(url, opts).then(function (d) {
+    return d.episodes;
+  });
+}
+
+// ── Streams ──────────────────────────────────────────────────────────────────
+function _parseSubs(tracks) {
+  var out = [];
+  if (!Array.isArray(tracks)) return out;
+  for (var i = 0; i < tracks.length; i++) {
+    var t = tracks[i];
+    if (!t || !t.url || !t.label) continue;
+    if (String(t.url).indexOf("thumbnails.vtt") !== -1) continue;
+    out.push({
+      url: t.url,
+      lang: t.lang || String(t.label).toLowerCase(),
+      label: t.label,
+      default: Boolean(t.default),
+    });
   }
+  return out;
+}
 
-  // If dub streams came back without subtitle tracks, borrow them from sub
-  if (audioType === "dub") {
-    const hasAnySubs = streams.some(
-      (s) => s.subtitles && s.subtitles.length > 0,
-    );
-    if (!hasAnySubs) {
-      const subResults = await Promise.all(
-        providers.map((p) =>
-          fetchProviderSources(slug, epNum, "sub", p).catch(() => []),
-        ),
-      );
-      const subWithTracks = subResults
-        .flat()
-        .find((s) => s.subtitles && s.subtitles.length > 0);
+function _fetchProvider(slug, epNum, kind, providerId) {
+  var u =
+    REST_BASE +
+    "/sources?id=" +
+    encodeURIComponent(slug) +
+    "&epNum=" +
+    encodeURIComponent(epNum) +
+    "&type=" +
+    encodeURIComponent(kind) +
+    "&providerId=" +
+    encodeURIComponent(providerId);
+  return _json(u)
+    .then(function (data) {
+      if (!data || !Array.isArray(data.sources) || !data.sources.length)
+        return [];
+      var hdr = data.headers || {
+        Origin: "https://megaplay.buzz",
+        Referer: "https://megaplay.buzz/",
+      };
+      var subs = _parseSubs(data.tracks);
+      var out = [];
+      for (var i = 0; i < data.sources.length; i++) {
+        var s = data.sources[i];
+        if (!s || !s.url) continue;
+        out.push({
+          url: s.url,
+          quality: (s.quality || "auto") + " (" + providerId + ")",
+          container: "hls",
+          headers: hdr,
+          kind: kind,
+          audioLang: kind === "dub" ? "en" : "ja",
+          subtitles: subs,
+        });
+      }
+      return out;
+    })
+    .catch(function () {
+      return [];
+    });
+}
 
-      if (subWithTracks) {
-        for (const s of streams) {
-          if (!s.subtitles || s.subtitles.length === 0) {
-            s.subtitles = subWithTracks.subtitles;
-          }
+function getVideoSources(episodeUrl) {
+  var raw = String(episodeUrl || "").replace("anistream://", "");
+  var cut = raw.indexOf("|");
+  if (cut < 0) return Promise.reject(new Error("AniStream: bad episode url"));
+  var slug = raw.slice(0, cut);
+  var epNum = raw.slice(cut + 1);
+  if (!slug || !epNum)
+    return Promise.reject(new Error("AniStream: bad episode params"));
+
+  return Promise.all([
+    _fetchProvider(slug, epNum, "sub", "yuki"),
+    _fetchProvider(slug, epNum, "sub", "zuna"),
+    _fetchProvider(slug, epNum, "dub", "yuki"),
+  ]).then(function (arrs) {
+    var subs = (arrs[0] || []).concat(arrs[1] || []);
+    var dubs = arrs[2] || [];
+    var borrowedTracks = [];
+
+    for (var i = 0; i < subs.length; i++) {
+      if (subs[i].subtitles && subs[i].subtitles.length) {
+        borrowedTracks = subs[i].subtitles;
+        break;
+      }
+    }
+    if (borrowedTracks.length) {
+      for (var d = 0; d < dubs.length; d++) {
+        if (!dubs[d].subtitles || !dubs[d].subtitles.length) {
+          dubs[d].subtitles = borrowedTracks;
         }
       }
     }
-  }
 
-  return streams;
+    var out = subs.concat(dubs);
+    if (!out.length) throw new Error("AniStream: no playable sources");
+    return out;
+  });
 }
-
-module.exports = {
-  search,
-  getDetail,
-  getStreams,
-};
