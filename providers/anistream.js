@@ -199,43 +199,32 @@ function getDetail(url, opts) {
         "Episode " + epNum;
       var epImg = ep.img || ep.thumbnail || ep.image || null;
 
-      episodes.push({
-        id: "sub:" + epNum,
+    episodes.push({
+        id: 'sub:' + epNum,
         number: epNum,
-        title: epTitle,
-        url: "anistream://" + slug + "|" + epNum,
-        thumbnail: epImg,
-        image: epImg,
-        cover: epImg,
-        description: ep.description || "",
-        overview: ep.description || "",
-        isFiller: Boolean(ep.isFiller),
-        filler: Boolean(ep.isFiller),
-        duration: ep.length ? Number(ep.length) : undefined,
-        rating: ep.rating ? Number(ep.rating) : undefined,
-        airDate: ep.airDateUtc || null,
-      });
-    }
+        title: String(epTitle),
+        url: 'anistream://' + slug + '|' + epNum, 
+        });
 
     return {
-    id: String(anime.id || slug),
-    title: String(anime.titleEnglish || anime.titleRomaji || slug),
-    englishTitle: anime.titleEnglish ? String(anime.titleEnglish) : null,
-    cover: _pickCover(anime.coverImage),
-    url: String(slug),
-    description: _stripHtml(anime.description),
-    status: String(anime.status || "unknown"),
-    genres: anime.genres || [],
-    studios: anime.studios || [],
-    type: "anime",
-    sourceId: SOURCE_ID,
-    year: anime.seasonYear ? parseInt(anime.seasonYear, 10) : null,
-    malId: anime.malId ? parseInt(anime.malId, 10) : null,
-    anilistId: anime.anilistId ? parseInt(anime.anilistId, 10) : null,
-    episodes: episodes,
-    subCount: subCount || episodes.length,
-    dubCount: dubCount,
-    };
+        id: String(slug),
+        title: String(anime.titleEnglish || anime.titleRomaji || slug),
+        cover: _pickCover(anime.coverImage)
+            ? String(_pickCover(anime.coverImage))
+            : null,
+        url: String(slug),
+        description: String(_stripHtml(anime.description)),
+        status: String(anime.status || "unknown"),
+        genres: Array.isArray(anime.genres) ? anime.genres.map(String) : [],
+        studios: [],
+        type: "anime",
+        sourceId: String(SOURCE_ID),
+        year: anime.seasonYear ? parseInt(anime.seasonYear, 10) : null,
+        malId: anime.malId ? parseInt(anime.malId, 10) : null,
+        episodes: episodes,
+        subCount: subCount || episodes.length,
+        dubCount: dubCount,
+        };
   });
 }
 

@@ -1,0 +1,2002 @@
+Zangetsu logs
+
+22:16:26.871 I [app] Bad state: Cannot emit new states after calling close
+22:16:26.872 E #0      BlocBase.emit (package:bloc/src/bloc_base.dart:100)
+22:16:26.872 I [app] #0      BlocBase.emit (package:bloc/src/bloc_base.dart:100)
+22:16:26.872 E #1      SourceSelectCubit.selectSource (package:watch_app/features/detail/cubit/source_select_cubit.dart:234)
+22:16:26.872 I [app] #1      SourceSelectCubit.selectSource (package:watch_app/features/detail/cubit/source_select_cubit.dart:234)
+22:16:26.872 E #2      _MatchLineState._pickSource.<anonymous closure> (package:watch_app/features/detail/wrong_title_sheet.dart:139)
+22:16:26.872 I [app] #2      _MatchLineState._pickSource.<anonymous closure> (package:watch_app/features/detail/wrong_title_sheet.dart:139)
+22:16:26.872 E #3      SourceSwitcher.showPicker.<anonymous closure>.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:806)
+22:16:26.872 I [app] #3      SourceSwitcher.showPicker.<anonymous closure>.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:806)
+22:16:26.872 E #4      _SourcePickerSheetState._rowFor.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:885)
+22:16:26.872 I [app] #4      _SourcePickerSheetState._rowFor.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:885)
+22:16:26.872 E #5      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224)
+22:16:26.872 I [app] #5      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224)
+22:16:26.872 E #6      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362)
+22:16:26.872 I [app] #6      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362)
+22:16:26.872 E #7      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758)
+22:16:26.872 I [app] #7      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758)
+22:16:26.872 E #8      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383)
+22:16:26.872 I [app] #8      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383)
+22:16:26.872 E #9      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353)
+22:16:26.872 I [app] #9      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353)
+22:16:26.872 E #10     GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173)
+22:16:26.872 I [app] #10     GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173)
+22:16:26.872 E #11     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542)
+22:16:26.872 I [app] #11     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542)
+22:16:32.725 I [detail] load start url=zm://anime/mal:16498 sourceId=zm cat=dub zmVideo=true
+22:16:32.725 I [detail] route metadata url=zm://anime/mal:16498 sourceId=zm
+22:16:32.725 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:16498
+22:16:32.733 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:16:33.246 I [metadata] detail catalogue title="Attack on Titan" eps=25 520ms
+22:16:33.246 I [detail] load partial title="Attack on Titan" eps=25 521ms
+22:16:33.246 I [metadata] detail onPartial eps=25 520ms
+22:16:33.263 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:33.263 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:33.263 I [detail] source fetch start sourceId=anistream url=attack-on-titan-2jqd0
+22:16:33.290 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:33.297 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:33.315 I [fetch] POST https://graphql.animex.one/graphql
+22:16:33.315 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:34.626 I [fetch] <- 200 1742B https://graphql.animex.one/graphql
+22:16:34.626 I [fetch] <- 200 20416B https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:34.648 E [detail] source fetch failed 1384ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.648 I [app] [detail] source fetch failed 1384ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.648 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.648 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.648 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:34.648 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:34.648 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:34.648 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:34.648 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:34.648 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:34.648 E <asynchronous suspension>
+22:16:34.648 I [app] <asynchronous suspension>
+22:16:34.648 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:34.648 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:34.648 E <asynchronous suspension>
+22:16:34.648 I [app] <asynchronous suspension>
+22:16:34.648 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:34.648 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:34.648 E <asynchronous suspension>
+22:16:34.648 I [app] <asynchronous suspension>
+22:16:34.648 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:34.648 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:34.648 E <asynchronous suspension>
+22:16:34.648 I [app] <asynchronous suspension>
+22:16:34.648 E 
+22:16:34.648 I [app] 
+22:16:34.648 E [detail] load failed offline=false limited=null 1923ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.648 I [app] [detail] load failed offline=false limited=null 1923ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.649 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.649 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:34.649 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:34.649 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:34.649 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:34.649 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:34.649 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:34.649 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:34.649 E <asynchronous suspension>
+22:16:34.649 I [app] <asynchronous suspension>
+22:16:34.649 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:34.649 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:34.649 E <asynchronous suspension>
+22:16:34.649 I [app] <asynchronous suspension>
+22:16:34.649 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:34.649 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:34.649 E <asynchronous suspension>
+22:16:34.649 I [app] <asynchronous suspension>
+22:16:34.649 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:34.649 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:34.649 E <asynchronous suspension>
+22:16:34.649 I [app] <asynchronous suspension>
+22:16:34.649 E 
+22:16:34.649 I [app] 
+22:16:34.663 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:16:36.689 I [detail] load start url=zm://anime/mal:16498 sourceId=zm cat=dub zmVideo=true
+22:16:36.689 I [detail] route metadata url=zm://anime/mal:16498 sourceId=zm
+22:16:36.689 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:16498
+22:16:36.694 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:16:37.349 I [metadata] detail catalogue title="Attack on Titan" eps=25 659ms
+22:16:37.349 I [detail] load partial title="Attack on Titan" eps=25 660ms
+22:16:37.349 I [metadata] detail onPartial eps=25 660ms
+22:16:37.367 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:37.367 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:37.367 I [detail] source fetch start sourceId=anistream url=attack-on-titan-2jqd0
+22:16:37.394 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:37.402 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:37.417 I [fetch] POST https://graphql.animex.one/graphql
+22:16:37.417 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:37.899 I [fetch] <- 200 20416B https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:37.900 I [fetch] <- 200 1742B https://graphql.animex.one/graphql
+22:16:37.912 E [detail] source fetch failed 544ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 I [app] [detail] source fetch failed 544ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:37.912 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:37.912 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:37.912 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:37.912 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:37.912 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:37.912 E <asynchronous suspension>
+22:16:37.912 I [app] <asynchronous suspension>
+22:16:37.912 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:37.912 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:37.912 E <asynchronous suspension>
+22:16:37.912 I [app] <asynchronous suspension>
+22:16:37.912 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:37.912 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:37.912 E <asynchronous suspension>
+22:16:37.912 I [app] <asynchronous suspension>
+22:16:37.912 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:37.912 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:37.912 E <asynchronous suspension>
+22:16:37.912 I [app] <asynchronous suspension>
+22:16:37.912 E 
+22:16:37.912 I [app] 
+22:16:37.912 E [detail] load failed offline=false limited=null 1222ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 I [app] [detail] load failed offline=false limited=null 1222ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:37.912 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:37.912 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:37.912 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:37.912 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:37.912 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:37.912 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:37.912 E <asynchronous suspension>
+22:16:37.912 I [app] <asynchronous suspension>
+22:16:37.912 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:37.912 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:37.912 E <asynchronous suspension>
+22:16:37.912 I [app] <asynchronous suspension>
+22:16:37.912 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:37.912 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:37.913 E <asynchronous suspension>
+22:16:37.913 I [app] <asynchronous suspension>
+22:16:37.913 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:37.913 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:37.913 E <asynchronous suspension>
+22:16:37.913 I [app] <asynchronous suspension>
+22:16:37.913 E 
+22:16:37.913 I [app] 
+22:16:37.929 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:16:40.794 E Bad state: Cannot emit new states after calling close
+22:16:40.794 I [app] Bad state: Cannot emit new states after calling close
+22:16:40.794 E #0      BlocBase.emit (package:bloc/src/bloc_base.dart:100)
+22:16:40.794 I [app] #0      BlocBase.emit (package:bloc/src/bloc_base.dart:100)
+22:16:40.794 E #1      SourceSelectCubit.selectSource (package:watch_app/features/detail/cubit/source_select_cubit.dart:234)
+22:16:40.794 I [app] #1      SourceSelectCubit.selectSource (package:watch_app/features/detail/cubit/source_select_cubit.dart:234)
+22:16:40.794 E #2      _MatchLineState._pickSource.<anonymous closure> (package:watch_app/features/detail/wrong_title_sheet.dart:139)
+22:16:40.794 I [app] #2      _MatchLineState._pickSource.<anonymous closure> (package:watch_app/features/detail/wrong_title_sheet.dart:139)
+22:16:40.794 E #3      SourceSwitcher.showPicker.<anonymous closure>.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:806)
+22:16:40.794 I [app] #3      SourceSwitcher.showPicker.<anonymous closure>.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:806)
+22:16:40.794 E #4      _SourcePickerSheetState._rowFor.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:885)
+22:16:40.794 I [app] #4      _SourcePickerSheetState._rowFor.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:885)
+22:16:40.794 E #5      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224)
+22:16:40.794 I [app] #5      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224)
+22:16:40.794 E #6      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362)
+22:16:40.794 I [app] #6      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362)
+22:16:40.794 E #7      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758)
+22:16:40.794 I [app] #7      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758)
+22:16:40.794 E #8      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383)
+22:16:40.794 I [app] #8      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383)
+22:16:40.794 E #9      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353)
+22:16:40.794 I [app] #9      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353)
+22:16:40.794 E #10     GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173)
+22:16:40.794 I [app] #10     GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173)
+22:16:40.794 E #11     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542)
+22:16:40.794 I [app] #11     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542)
+22:16:41.740 I [detail] load start url=zm://anime/mal:16498 sourceId=zm cat=dub zmVideo=true
+22:16:41.740 I [detail] route metadata url=zm://anime/mal:16498 sourceId=zm
+22:16:41.740 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:16498
+22:16:41.745 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:16:42.364 I [metadata] detail catalogue title="Attack on Titan" eps=25 622ms
+22:16:42.364 I [detail] load partial title="Attack on Titan" eps=25 622ms
+22:16:42.364 I [metadata] detail onPartial eps=25 622ms
+22:16:42.380 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:42.381 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:42.381 I [detail] source fetch start sourceId=anistream url=attack-on-titan-2jqd0
+22:16:42.381 I [fetch] POST https://graphql.animex.one/graphql
+22:16:42.381 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:42.409 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:42.417 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:43.655 I [fetch] <- 200 1742B https://graphql.animex.one/graphql
+22:16:43.656 I [fetch] <- 200 20416B https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:43.686 E [detail] source fetch failed 1304ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 I [app] [detail] source fetch failed 1304ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:43.686 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:43.686 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:43.686 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:43.686 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:43.686 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:43.686 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:43.686 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:43.686 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E 
+22:16:43.686 I [app] 
+22:16:43.686 E [detail] load failed offline=false limited=null 1945ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 I [app] [detail] load failed offline=false limited=null 1945ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:43.686 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:43.686 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:43.686 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:43.686 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:43.686 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:43.686 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:43.686 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:43.686 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:43.686 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:43.686 E <asynchronous suspension>
+22:16:43.686 I [app] <asynchronous suspension>
+22:16:43.686 E 
+22:16:43.686 I [app] 
+22:16:43.696 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:16:46.577 I [detail] load start url=zm://anime/mal:16498 sourceId=zm cat=dub zmVideo=true
+22:16:46.578 I [detail] route metadata url=zm://anime/mal:16498 sourceId=zm
+22:16:46.578 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:16498
+22:16:46.581 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:16:47.304 I [metadata] detail catalogue title="Attack on Titan" eps=25 726ms
+22:16:47.304 I [detail] load partial title="Attack on Titan" eps=25 726ms
+22:16:47.304 I [metadata] detail onPartial eps=25 726ms
+22:16:47.321 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:47.321 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:47.321 I [detail] source fetch start sourceId=anistream url=attack-on-titan-2jqd0
+22:16:47.349 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:47.355 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:47.371 I [fetch] POST https://graphql.animex.one/graphql
+22:16:47.371 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:48.057 I [discord] setBrowsing skipped (not logged in)
+22:16:49.153 I [fetch] <- 200 1742B https://graphql.animex.one/graphql
+22:16:49.154 I [fetch] <- 200 20416B https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:49.184 E [detail] source fetch failed 1862ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:49.184 I [app] [detail] source fetch failed 1862ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:49.184 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:49.184 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:49.185 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:49.185 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:49.185 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:49.185 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:49.185 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:49.185 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:49.185 E <asynchronous suspension>
+22:16:49.185 I [app] <asynchronous suspension>
+22:16:49.185 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:49.185 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:49.185 E <asynchronous suspension>
+22:16:49.185 I [app] <asynchronous suspension>
+22:16:49.185 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:49.185 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:49.185 E <asynchronous suspension>
+22:16:49.185 I [app] <asynchronous suspension>
+22:16:49.185 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:49.185 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:49.185 E <asynchronous suspension>
+22:16:49.185 I [app] <asynchronous suspension>
+22:16:49.185 E 
+22:16:49.185 I [app] 
+22:16:49.369 I [detail] load start url=zm://anime/mal:16498 sourceId=zm cat=dub zmVideo=true
+22:16:49.369 I [detail] route metadata url=zm://anime/mal:16498 sourceId=zm
+22:16:49.369 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:16498
+22:16:49.370 I [discord] setBrowsing skipped (not logged in)
+22:16:49.796 I [metadata] detail catalogue title="Attack on Titan" eps=25 426ms
+22:16:49.796 I [detail] load partial title="Attack on Titan" eps=25 426ms
+22:16:49.796 I [detail] enrich start title="Attack on Titan" type=ProviderType.anime malId=16498 tmdbId=null eps=25
+22:16:49.796 I [metadata] detail onPartial eps=25 426ms
+22:16:49.815 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:49.815 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:49.815 I [detail] source fetch start sourceId=anistream url=attack-on-titan-2jqd0
+22:16:49.816 I [fetch] POST https://graphql.animex.one/graphql
+22:16:49.816 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:49.843 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:16:49.849 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:16:50.447 I [fetch] <- 200 20416B https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:16:50.466 I [fetch] <- 200 1742B https://graphql.animex.one/graphql
+22:16:50.497 E [detail] source fetch failed 681ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.497 I [app] [detail] source fetch failed 681ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.497 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.497 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.497 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:50.497 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:50.497 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:50.497 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:50.497 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:50.497 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:50.497 E <asynchronous suspension>
+22:16:50.497 I [app] <asynchronous suspension>
+22:16:50.497 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:50.497 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:50.497 E <asynchronous suspension>
+22:16:50.497 I [app] <asynchronous suspension>
+22:16:50.497 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:50.497 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:50.497 E <asynchronous suspension>
+22:16:50.497 I [app] <asynchronous suspension>
+22:16:50.497 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:50.497 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:50.497 E <asynchronous suspension>
+22:16:50.497 I [app] <asynchronous suspension>
+22:16:50.497 E 
+22:16:50.497 I [app] 
+22:16:50.497 E [detail] load failed offline=false limited=null 1128ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.498 I [app] [detail] load failed offline=false limited=null 1128ms: type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.498 E type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.498 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:16:50.498 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:50.498 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:16:50.498 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:50.498 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:16:50.498 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:50.498 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:16:50.498 E <asynchronous suspension>
+22:16:50.498 I [app] <asynchronous suspension>
+22:16:50.498 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:50.498 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:16:50.498 E <asynchronous suspension>
+22:16:50.498 I [app] <asynchronous suspension>
+22:16:50.498 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:50.498 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:16:50.498 E <asynchronous suspension>
+22:16:50.498 I [app] <asynchronous suspension>
+22:16:50.498 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:50.498 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:16:50.498 E <asynchronous suspension>
+22:16:50.498 I [app] <asynchronous suspension>
+22:16:50.498 E 
+22:16:50.498 I [app] 
+22:16:51.001 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:17:04.901 I [discord] setBrowsing skipped (not logged in)
+22:17:07.019 I [detail] load start url=zm://anime/mal:269 sourceId=zm cat=dub zmVideo=true
+22:17:07.019 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:17:07.019 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:17:07.019 I [discord] setBrowsing skipped (not logged in)
+22:17:07.679 I [metadata] detail catalogue title="Bleach" eps=366 660ms
+22:17:07.679 I [detail] load partial title="Bleach" eps=366 661ms
+22:17:07.679 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:17:07.679 I [metadata] detail onPartial eps=366 661ms
+22:17:07.697 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anistream
+22:17:07.697 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:17:07.697 I [detail] source fetch start sourceId=anistream url=bleach-s2dnk
+22:17:07.728 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anistream
+22:17:07.752 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:17:07.767 I [fetch] POST https://graphql.animex.one/graphql
+22:17:07.767 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:17:08.416 I [playback] warm-up · anistream for zm://anime/mal:269/ep/117 (dub)
+22:17:08.416 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:17:08.951 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:17:09.686 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:17:09.722 E [detail] source fetch failed 2024ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.722 I [app] [detail] source fetch failed 2024ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.722 E type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.722 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.722 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:09.722 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:09.722 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:09.722 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:09.722 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:09.722 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:09.722 E <asynchronous suspension>
+22:17:09.722 I [app] <asynchronous suspension>
+22:17:09.722 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:09.722 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:09.722 E <asynchronous suspension>
+22:17:09.722 I [app] <asynchronous suspension>
+22:17:09.722 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:09.722 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:09.722 E <asynchronous suspension>
+22:17:09.722 I [app] <asynchronous suspension>
+22:17:09.722 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:09.722 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:09.722 E <asynchronous suspension>
+22:17:09.722 I [app] <asynchronous suspension>
+22:17:09.722 E 
+22:17:09.722 I [app] 
+22:17:09.722 E [detail] load failed offline=false limited=null 2704ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.723 I [app] [detail] load failed offline=false limited=null 2704ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.723 E type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.723 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:17:09.723 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:09.723 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:09.723 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:09.723 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:09.723 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:09.723 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:09.723 E <asynchronous suspension>
+22:17:09.723 I [app] <asynchronous suspension>
+22:17:09.723 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:09.723 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:09.723 E <asynchronous suspension>
+22:17:09.723 I [app] <asynchronous suspension>
+22:17:09.723 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:09.723 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:09.723 E <asynchronous suspension>
+22:17:09.723 I [app] <asynchronous suspension>
+22:17:09.723 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:09.723 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:09.723 E <asynchronous suspension>
+22:17:09.723 I [app] <asynchronous suspension>
+22:17:09.723 E 
+22:17:09.723 I [app] 
+22:17:10.174 I [fetch] POST https://graphql.animex.one/graphql
+22:17:10.174 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:17:10.610 I [trailer] manifest failed id=0c4IoCA5fY0 2907ms: VideoUnplayableException: Video '0c4IoCA5fY0' is unplayable.
+22:17:10.610 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:17:10.643 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:17:11.390 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:17:12.027 I [ui] lifecycle inactive
+22:17:12.104 I [ui] lifecycle resumed
+22:17:12.104 I [discord] foreground
+22:17:12.410 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:17:15.144 I [ui] lifecycle inactive
+22:17:15.206 I [ui] lifecycle resumed
+22:17:15.206 I [discord] foreground
+22:17:15.429 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:17:35.836 I [source-matcher] matchOn · "animex" → cached (pinned=false installed=true loaded=true)
+22:17:35.838 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:17:35.838 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:17:35.838 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:17:36.373 I [metadata] detail catalogue title="Bleach" eps=366 535ms
+22:17:36.373 I [metadata] detail onPartial eps=366 535ms
+22:17:36.386 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:17:36.386 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:17:36.386 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:17:36.387 I [fetch] POST https://graphql.animex.one/graphql
+22:17:36.387 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:17:37.849 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:17:38.537 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:17:38.563 E [detail] source fetch failed 2177ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.563 I [app] [detail] source fetch failed 2177ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.563 E type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.563 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.564 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:38.564 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:38.564 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:38.564 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:38.564 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:38.564 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:38.564 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:38.564 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:38.564 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E 
+22:17:38.564 I [app] 
+22:17:38.564 E [detail] refresh failed 2726ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.564 I [app] [detail] refresh failed 2726ms: type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.564 E type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.564 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.564 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:38.564 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:38.564 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:38.564 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:38.564 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:38.564 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:38.564 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:38.564 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:38.564 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 E 
+22:17:38.564 I [app] 
+22:17:38.564 E type 'int' is not a subtype of type 'String?' in type cast
+22:17:38.564 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:38.564 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:38.564 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:38.564 I [app] <asynchronous suspension>
+22:17:38.564 I [app] 
+22:17:38.564 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:17:38.564 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:17:38.564 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:17:38.564 E <asynchronous suspension>
+22:17:38.564 E 
+22:17:39.415 I [source-matcher] matchOn · "anikoto" → cached (pinned=false installed=true loaded=true)
+22:17:39.416 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:17:39.416 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:17:39.416 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:17:39.893 I [metadata] detail catalogue title="Bleach" eps=366 477ms
+22:17:39.893 I [metadata] detail onPartial eps=366 477ms
+22:17:39.906 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anikoto
+22:17:39.907 I [source-matcher] matchOn · "anikoto" → cached (pinned=true installed=true loaded=true)
+22:17:39.907 I [detail] source fetch start sourceId=anikoto url=bleach-yaa9n
+22:17:39.907 I [fetch] GET https://anikototv.to/watch/bleach-yaa9n
+22:17:41.574 I [fetch] <- 200 86303B https://anikototv.to/watch/bleach-yaa9n
+22:17:41.588 I [fetch] GET https://anikototv.to/ajax/episode/list/1057
+22:17:42.477 I [fetch] <- 200 205886B https://anikototv.to/ajax/episode/list/1057
+22:17:42.504 I [detail] source fetch done title="Bleach" eps=366 2597ms
+22:17:42.504 I [metadata] detail video anikoto eps=366 (catalogue said 366) 3089ms
+22:17:42.514 I [detail] refresh success title="Bleach" eps=366 3099ms
+22:17:42.514 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:17:42.544 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anikoto
+22:17:42.566 I [source-matcher] matchOn · "anikoto" → cached (pinned=true installed=true loaded=true)
+22:17:42.586 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:17:46.274 I [ui] lifecycle inactive
+22:17:46.354 I [ui] lifecycle resumed
+22:17:46.354 I [discord] foreground
+22:17:46.615 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:17:49.406 I [ui] lifecycle inactive
+22:17:49.485 I [ui] lifecycle resumed
+22:17:49.485 I [discord] foreground
+22:17:49.733 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:18:12.392 I [source-matcher] matchOn · "animecube" → fresh search for "Bleach"
+22:18:12.411 I [fetch] GET https://animecube.live/api/catalog
+22:18:14.521 I [fetch] <- 200 532354B https://animecube.live/api/catalog
+22:18:14.547 I [zmode] animecube -> 0 results for "Bleach"
+22:18:14.551 I [zmode] animecube · nothing for "Bleach", trying "ブリーチ"
+22:18:14.604 I [zmode] animecube -> 0 results for "ブリーチ"
+22:18:14.604 I [zmode] animecube · nothing for "Bleach", trying "'בליץ"
+22:18:14.634 I [zmode] animecube -> 0 results for "'בליץ"
+22:18:14.634 I [zmode] animecube · nothing for "Bleach", trying "เทพมรณะ"
+22:18:15.114 I [zmode] animecube -> 0 results for "เทพมรณะ"
+22:18:15.114 I [zmode] animecube REJECTED "Bleach" (no results — blocked or genuinely absent)
+22:18:15.115 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:18:15.115 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:18:15.115 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:18:15.628 I [metadata] detail catalogue title="Bleach" eps=366 512ms
+22:18:15.628 I [detail] refresh partial title="Bleach" eps=366 513ms
+22:18:15.628 I [metadata] detail onPartial eps=366 513ms
+22:18:15.640 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animecube
+22:18:15.641 I [source-matcher] matchOn · "animecube" → fresh search for "Bleach"
+22:18:15.676 I [zmode] animecube -> 0 results for "Bleach"
+22:18:15.676 I [zmode] animecube · nothing for "Bleach", trying "ブリーチ"
+22:18:16.354 I [zmode] animecube -> 0 results for "ブリーチ"
+22:18:16.354 I [zmode] animecube · nothing for "Bleach", trying "'בליץ"
+22:18:16.382 I [zmode] animecube -> 0 results for "'בליץ"
+22:18:16.382 I [zmode] animecube · nothing for "Bleach", trying "เทพมรณะ"
+22:18:16.412 I [zmode] animecube -> 0 results for "เทพมรณะ"
+22:18:16.412 I [zmode] animecube REJECTED "Bleach" (no results — blocked or genuinely absent)
+22:18:16.413 I [metadata] detail video no source match, keeping catalogue eps 1298ms
+22:18:16.423 I [detail] refresh success title="Bleach" eps=366 1308ms
+22:18:16.423 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:18:32.237 I [ui] lifecycle inactive
+22:20:35.031 I [ui] lifecycle resumed
+22:20:35.031 I [discord] foreground
+22:20:35.723 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:20:39.772 I [ui] lifecycle inactive
+22:23:24.368 I [ui] lifecycle resumed
+22:23:24.368 I [discord] foreground
+22:23:25.123 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:23:25.529 I [ui] lifecycle inactive
+22:23:49.620 I [ui] lifecycle resumed
+22:23:49.620 I [discord] foreground
+22:23:50.396 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:23:53.172 I [ui] lifecycle inactive
+22:25:32.986 I [ui] lifecycle resumed
+22:25:32.986 I [discord] foreground
+22:25:33.858 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:25:34.983 I [discord] setBrowsing skipped (not logged in)
+22:26:00.114 I [ui] lifecycle inactive
+22:26:02.070 I [ui] lifecycle resumed
+22:26:02.070 I [discord] foreground
+22:26:02.939 I [ui] lifecycle inactive
+22:26:03.000 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:26:05.877 I [ui] lifecycle resumed
+22:26:05.877 I [discord] foreground
+22:26:06.901 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:26:07.263 I [ui] lifecycle inactive
+22:29:05.383 I [ui] lifecycle resumed
+22:29:05.383 I [discord] foreground
+22:29:06.364 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:29:10.094 I [ui] lifecycle inactive
+22:30:20.320 I [ui] lifecycle resumed
+22:30:20.320 I [discord] foreground
+22:30:21.391 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:30:30.066 I [ui] lifecycle inactive
+22:30:34.674 I [ui] lifecycle resumed
+22:30:34.674 I [discord] foreground
+22:30:34.995 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:30:43.596 I [ui] lifecycle inactive
+22:31:00.683 I [ui] lifecycle resumed
+22:31:00.683 I [discord] foreground
+22:31:02.285 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:31:09.133 I [ProviderRegistry] installed animex v1.1.1 from https://raw.githubusercontent.com/akshansh1998/zangansh/main/index.json
+22:31:11.722 I [ProviderRegistry] installed anistream v1.1.1 from https://raw.githubusercontent.com/akshansh1998/zangansh/main/index.json
+22:31:20.252 I [detail] load start url=zm://anime/mal:269 sourceId=zm cat=dub zmVideo=true
+22:31:20.252 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:31:20.252 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:31:20.252 I [discord] setBrowsing skipped (not logged in)
+22:31:21.436 I [metadata] detail catalogue title="Bleach" eps=366 1184ms
+22:31:21.436 I [detail] load partial title="Bleach" eps=366 1184ms
+22:31:21.436 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:31:21.436 I [metadata] detail onPartial eps=366 1184ms
+22:31:21.438 I [source-repo] pickableSources · js=42 cs=21 ani=24 mihon=0 lnr=12 registrySupplement=1 → 94 pickable (rebuilt)
+22:31:21.456 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animecube
+22:31:21.456 I [source-matcher] matchOn · "animecube" → fresh search for "Bleach"
+22:31:21.503 I [zmode] animecube -> 0 results for "Bleach"
+22:31:21.503 I [zmode] animecube · nothing for "Bleach", trying "ブリーチ"
+22:31:21.559 I [zmode] animecube -> 0 results for "ブリーチ"
+22:31:21.559 I [zmode] animecube · nothing for "Bleach", trying "'בליץ"
+22:31:21.590 I [zmode] animecube -> 0 results for "'בליץ"
+22:31:21.590 I [zmode] animecube · nothing for "Bleach", trying "เทพมรณะ"
+22:31:21.616 I [zmode] animecube -> 0 results for "เทพมรณะ"
+22:31:21.616 I [zmode] animecube REJECTED "Bleach" (no results — blocked or genuinely absent)
+22:31:21.616 I [metadata] detail video no source match, keeping catalogue eps 1363ms
+22:31:21.616 I [detail] load success title="Bleach" eps=366 1363ms
+22:31:22.826 I [playback] warm-up · animecube for zm://anime/mal:269/ep/117 (dub)
+22:31:22.826 I [source-matcher] matchOn · "animecube" → fresh search for "Bleach"
+22:31:22.842 I [zmode] animecube -> 0 results for "Bleach"
+22:31:22.842 I [zmode] animecube REJECTED "Bleach" (no results — blocked or genuinely absent)
+22:31:22.842 I [playback] _resolve · animecube → no title match
+22:31:24.438 I [trailer] manifest failed id=0c4IoCA5fY0 2974ms: VideoUnplayableException: Video '0c4IoCA5fY0' is unplayable.
+22:31:24.439 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:31:25.508 I [source-matcher] matchOn · "anistream" → cached (pinned=false installed=true loaded=true)
+22:31:25.509 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:31:25.509 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:31:25.509 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:31:26.783 I [metadata] detail catalogue title="Bleach" eps=366 1273ms
+22:31:26.783 I [detail] refresh partial title="Bleach" eps=366 1273ms
+22:31:26.783 I [metadata] detail onPartial eps=366 1273ms
+22:31:26.800 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anistream
+22:31:26.801 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:31:26.801 I [detail] source fetch start sourceId=anistream url=bleach-s2dnk
+22:31:26.801 I [fetch] POST https://graphql.animex.one/graphql
+22:31:26.801 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:31:28.860 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:31:29.507 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:31:29.558 I [app] [detail] source fetch failed 2757ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.558 E [detail] source fetch failed 2757ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.558 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.558 E type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.559 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:29.559 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:29.559 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] 
+22:31:29.559 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:29.559 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:29.559 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E 
+22:31:29.559 I [app] [detail] refresh failed 4049ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.559 E [detail] refresh failed 4049ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.559 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.559 E type 'int' is not a subtype of type 'String?' in type cast
+22:31:29.559 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:29.559 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:29.559 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:29.559 I [app] <asynchronous suspension>
+22:31:29.559 I [app] 
+22:31:29.559 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:29.559 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:29.559 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:29.559 E <asynchronous suspension>
+22:31:29.559 E 
+22:31:30.826 I [fetch] POST https://graphql.animex.one/graphql
+22:31:31.996 I [fetch] <- 200 9866B https://graphql.animex.one/graphql
+22:31:32.786 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:31:32.786 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:31:32.786 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:31:34.513 I [metadata] detail catalogue title="Bleach" eps=366 1726ms
+22:31:34.513 I [detail] refresh partial title="Bleach" eps=366 1727ms
+22:31:34.513 I [metadata] detail onPartial eps=366 1727ms
+22:31:34.531 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anistream
+22:31:34.531 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:31:34.531 I [detail] source fetch start sourceId=anistream url=bleach-s2dnk
+22:31:34.531 I [fetch] POST https://graphql.animex.one/graphql
+22:31:34.531 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:31:35.718 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:31:37.037 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:31:37.065 I [app] [detail] source fetch failed 2534ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.065 E [detail] source fetch failed 2534ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.065 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.065 E type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.065 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:37.066 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:37.066 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] 
+22:31:37.065 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:37.065 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:37.066 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E 
+22:31:37.066 I [app] [detail] refresh failed 4279ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.066 E [detail] refresh failed 4279ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.066 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.066 E type 'int' is not a subtype of type 'String?' in type cast
+22:31:37.066 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:37.066 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:37.066 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:37.066 I [app] <asynchronous suspension>
+22:31:37.066 I [app] 
+22:31:37.066 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:37.066 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:37.066 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:37.066 E <asynchronous suspension>
+22:31:37.066 E 
+22:31:43.195 I [source-matcher] matchOn · "animex" → cached (pinned=false installed=true loaded=true)
+22:31:43.195 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:31:43.195 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:31:43.195 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:31:44.168 I [metadata] detail catalogue title="Bleach" eps=366 971ms
+22:31:44.168 I [detail] refresh partial title="Bleach" eps=366 972ms
+22:31:44.168 I [metadata] detail onPartial eps=366 972ms
+22:31:44.187 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:31:44.187 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:31:44.187 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:31:44.189 I [fetch] POST https://graphql.animex.one/graphql
+22:31:44.189 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:31:45.001 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:31:46.208 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:31:46.248 I [app] [detail] source fetch failed 2061ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 E [detail] source fetch failed 2061ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 E type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:46.248 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:46.248 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:46.248 I [app] <asynchronous suspension>
+22:31:46.248 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:46.248 I [app] <asynchronous suspension>
+22:31:46.248 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:46.248 I [app] <asynchronous suspension>
+22:31:46.248 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:46.248 I [app] <asynchronous suspension>
+22:31:46.248 I [app] 
+22:31:46.248 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:46.248 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:46.248 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:46.248 E <asynchronous suspension>
+22:31:46.248 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:46.248 E <asynchronous suspension>
+22:31:46.248 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:46.248 E <asynchronous suspension>
+22:31:46.248 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:46.248 E <asynchronous suspension>
+22:31:46.248 E 
+22:31:46.248 I [app] [detail] refresh failed 3053ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 E [detail] refresh failed 3053ms: type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 E type 'int' is not a subtype of type 'String?' in type cast
+22:31:46.248 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:46.248 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:46.248 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:46.249 I [app] <asynchronous suspension>
+22:31:46.249 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:46.249 I [app] <asynchronous suspension>
+22:31:46.249 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:46.249 I [app] <asynchronous suspension>
+22:31:46.249 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:46.249 I [app] <asynchronous suspension>
+22:31:46.249 I [app] 
+22:31:46.248 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:31:46.248 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:31:46.248 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:31:46.249 E <asynchronous suspension>
+22:31:46.249 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:31:46.249 E <asynchronous suspension>
+22:31:46.249 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:31:46.249 E <asynchronous suspension>
+22:31:46.249 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:31:46.249 E <asynchronous suspension>
+22:31:46.249 E 
+22:31:54.618 I [source-matcher] matchOn · "anikoto" → cached (pinned=false installed=true loaded=true)
+22:31:54.647 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:31:54.647 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:31:54.647 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:31:55.969 I [metadata] detail catalogue title="Bleach" eps=366 1321ms
+22:31:55.969 I [detail] refresh partial title="Bleach" eps=366 1321ms
+22:31:55.969 I [metadata] detail onPartial eps=366 1321ms
+22:31:55.984 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anikoto
+22:31:55.984 I [source-matcher] matchOn · "anikoto" → cached (pinned=true installed=true loaded=true)
+22:31:55.984 I [detail] source fetch start sourceId=anikoto url=bleach-yaa9n
+22:31:55.984 I [fetch] GET https://anikototv.to/watch/bleach-yaa9n
+22:31:58.279 I [fetch] <- 200 86303B https://anikototv.to/watch/bleach-yaa9n
+22:31:58.311 I [fetch] GET https://anikototv.to/ajax/episode/list/1057
+22:31:58.895 I [fetch] <- 200 205886B https://anikototv.to/ajax/episode/list/1057
+22:31:58.928 I [detail] source fetch done title="Bleach" eps=366 2943ms
+22:31:58.928 I [metadata] detail video anikoto eps=366 (catalogue said 366) 4281ms
+22:31:58.933 I [detail] refresh success title="Bleach" eps=366 4286ms
+22:31:58.933 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:32:01.246 I [source-matcher] matchOn · "animex" → cached (pinned=false installed=true loaded=true)
+22:32:01.247 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:32:01.247 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:32:01.247 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:32:01.622 I [metadata] detail catalogue title="Bleach" eps=366 375ms
+22:32:01.622 I [detail] refresh partial title="Bleach" eps=366 375ms
+22:32:01.622 I [metadata] detail onPartial eps=366 375ms
+22:32:01.638 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:32:01.638 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:32:01.638 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:32:01.639 I [fetch] POST https://graphql.animex.one/graphql
+22:32:01.639 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:32:03.954 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:32:04.367 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:32:04.400 I [app] [detail] source fetch failed 2762ms: type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.400 E [detail] source fetch failed 2762ms: type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.400 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.400 E type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.400 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:32:04.400 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:32:04.400 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:32:04.400 I [app] <asynchronous suspension>
+22:32:04.400 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:32:04.400 I [app] <asynchronous suspension>
+22:32:04.400 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:32:04.400 I [app] <asynchronous suspension>
+22:32:04.400 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:32:04.400 I [app] <asynchronous suspension>
+22:32:04.400 I [app] 
+22:32:04.400 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:32:04.400 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:32:04.400 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:32:04.400 E <asynchronous suspension>
+22:32:04.400 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:32:04.400 E <asynchronous suspension>
+22:32:04.400 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:32:04.400 E <asynchronous suspension>
+22:32:04.400 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:32:04.400 E <asynchronous suspension>
+22:32:04.400 E 
+22:32:04.400 I [app] [detail] refresh failed 3154ms: type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.400 E [detail] refresh failed 3154ms: type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.400 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.400 E type 'int' is not a subtype of type 'String?' in type cast
+22:32:04.401 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:32:04.401 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:32:04.401 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:32:04.401 I [app] <asynchronous suspension>
+22:32:04.401 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:32:04.401 I [app] <asynchronous suspension>
+22:32:04.401 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:32:04.401 I [app] <asynchronous suspension>
+22:32:04.401 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:32:04.401 I [app] <asynchronous suspension>
+22:32:04.401 I [app] 
+22:32:04.401 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:32:04.401 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:32:04.401 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:32:04.401 E <asynchronous suspension>
+22:32:04.401 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:32:04.401 E <asynchronous suspension>
+22:32:04.401 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:32:04.401 E <asynchronous suspension>
+22:32:04.401 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:32:04.401 E <asynchronous suspension>
+22:32:04.401 E 
+22:32:09.179 I [ui] lifecycle inactive
+22:32:09.256 I [ui] lifecycle resumed
+22:32:09.256 I [discord] foreground
+22:32:09.256 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:57612
+22:32:09.462 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:32:09.668 I [metadata] detail catalogue title="A Returner's Magic Should be Special Season 2" eps=11 411ms
+22:32:09.698 I [source-matcher] _resolve · kind=ZKind.anime title="A Returner's Magic Should be Special Season 2" pinned=cs:Anikage
+22:32:09.698 I [source-matcher] matchOn · "cs:Anikage" → cached (pinned=true installed=true loaded=true)
+22:32:09.698 I [detail] source fetch start sourceId=cs:Anikage url=https://anikage.cc/9YByv2Gt2B
+22:32:24.027 I [detail] source fetch done title="A Returner's Magic Should be Special Season 2" eps=11 14328ms
+22:32:24.028 I [metadata] detail video cs:Anikage eps=11 (catalogue said 11) 14771ms
+22:32:24.028 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:61967
+22:32:24.639 I [metadata] detail catalogue title="Black Clover Season 2" eps=12 610ms
+22:32:24.659 I [source-matcher] _resolve · kind=ZKind.anime title="Black Clover Season 2" pinned=cs:Anikage
+22:32:24.659 I [source-matcher] matchOn · "cs:Anikage" → cached (pinned=true installed=true loaded=true)
+22:32:24.659 I [detail] source fetch start sourceId=cs:Anikage url=https://anikage.cc/Ak9Q9Ncfbs
+22:32:25.901 I [detail] source fetch done title="Black Clover Season 2" eps=12 1241ms
+22:32:25.901 I [metadata] detail video cs:Anikage eps=12 (catalogue said 12) 1873ms
+22:33:41.522 I [ui] lifecycle inactive
+22:33:41.600 I [ui] lifecycle resumed
+22:33:41.600 I [discord] foreground
+22:33:42.042 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:34:09.450 I [ui] lifecycle inactive
+22:34:09.513 I [ui] lifecycle resumed
+22:34:09.513 I [discord] foreground
+22:34:09.771 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:34:30.262 I [detail-hero] covered trailer=false ready=false
+22:34:30.383 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:34:30.407 I [fetch] POST https://graphql.animex.one/graphql
+22:34:30.407 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:34:30.447 I VideoOutput.Resize
+22:34:30.448 I {handle: 2361872890384, id: 2361142045568, rect: {height: 0, left: 0, top: 0, width: 0}}
+22:34:30.448 I NativeVideoController: Texture ID: 2361142045568
+22:34:30.449 I [watch-ambient] frame missed (1x) — hw buffers often unreadable, stills carry the glow
+22:34:31.861 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:34:33.385 I [ui] lifecycle inactive
+22:34:33.448 I [ui] lifecycle resumed
+22:34:33.448 I [discord] foreground
+22:34:33.455 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:34:33.483 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:34:33.483 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=sora
+22:34:33.483 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=yuki
+22:34:33.483 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=sora
+22:34:33.686 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:34:35.569 I [fetch] <- 404 29B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=sora
+22:34:35.711 I [fetch] <- 200 947B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=yuki
+22:34:35.778 I [fetch] <- 404 29B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=sora
+22:34:35.833 I [fetch] <- 200 736B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:34:35.863 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:34:36.215 I [fetch] <- 200 736B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:34:36.259 I [quality] candidate=https://fetch1.nexabloom.top/anime/d58072be2820e8682c0a27c0518e805e/9a7488a573384403e957013b99042a1e/master.m3u8?token=<redacted> container=hls sniff=false
+22:34:36.269 I [watch-ambient] frame missed (1x) — hw buffers often unreadable, stills carry the glow
+22:34:37.485 I [ui] lifecycle inactive
+22:34:37.549 I [ui] lifecycle resumed
+22:34:37.549 I [discord] foreground
+22:34:37.828 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:34:38.132 I [quality] fetch status=200 len=315
+22:34:38.132 I [quality] variants=3 1080p,720p,480p
+22:34:38.185 I [subtitle] choose · preference="en" saved=0 embedded=0
+22:34:38.202 I [subtitle] choose · preference="en" saved=0 embedded=0
+22:34:42.281 I [watch-ambient] frame missed (2x) — hw buffers often unreadable, stills carry the glow
+22:34:50.224 I [watch-ambient] frame missed (3x) — hw buffers often unreadable, stills carry the glow
+22:34:56.118 I [subtitle] choose · preference="en" saved=0 embedded=0
+22:34:57.564 I VideoOutput.Resize
+22:34:57.565 I {handle: 2361872890384, id: 2361561108224, rect: {height: 1080, left: 0, top: 0, width: 1440}}
+22:34:57.721 I [AniList] markWatching (mal=269 title="Bleach") -> true
+22:34:57.829 I [catalogue-router] sources · via=metadata url=zm://anime/mal:269/ep/118 sourceId=zm fast=true
+22:34:57.853 I [playback] _resolve · url=zm://anime/mal:269/ep/118 episode=118 show=ZKind.anime/mal:269 fast=true
+22:34:57.854 I [playback] _resolve · titleLookup → "Bleach" (alt="BLEACH" malId=269)
+22:34:57.872 I [playback] _resolve · 10 ordered candidates (animex, anikoto, animeparadise, animesalt, animesuge, anizone, anv, desidubanime, hianime, megaplay)
+22:34:57.900 I [playback] _resolve · trying animex
+22:34:57.900 I [playback] _resolve · trying anikoto
+22:34:57.900 I [playback] _resolve · trying animeparadise
+22:34:57.900 I [source-matcher] matchOn · "animeparadise" → fresh search for "Bleach"
+22:34:57.900 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:34:57.900 I [source-matcher] matchOn · "anikoto" → cached (pinned=false installed=true loaded=true)
+22:34:57.901 I [fetch] POST https://graphql.animex.one/graphql
+22:34:57.902 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:35:01.059 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:35:01.074 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:35:01.090 I [subtitle] choose · preference="en" saved=0 embedded=0
+22:35:01.115 I [fetch] GET https://anikototv.to/watch/bleach-yaa9n
+22:35:01.126 I [subtitle] choose · preference="en" saved=0 embedded=0
+22:35:04.847 I [fetch] <- 200 86303B https://anikototv.to/watch/bleach-yaa9n
+22:35:05.881 I [fetch] GET https://anikototv.to/ajax/episode/list/1057
+22:35:06.706 I [fetch] <- 200 205886B https://anikototv.to/ajax/episode/list/1057
+22:35:06.732 I [fetch] GET https://api.animeparadise.moe/search?q=Bleach&limit=20
+22:35:08.917 I [fetch] <- 200 5740B https://api.animeparadise.moe/search?q=Bleach&limit=20
+22:35:08.983 I [zmode] animeparadise -> 4 results for "Bleach"
+22:35:08.983 I [zmode] animeparadise REJECTED "Bleach" (best was: BLEACH: Thousand-Year Blood War - The Calamity)
+22:35:08.983 I [playback] _resolve · animeparadise → no title match
+22:35:08.985 I [ui] lifecycle inactive
+22:35:08.985 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=sub&providerId=yuki
+22:35:08.985 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=sub&providerId=sora
+22:35:08.985 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=dub&providerId=yuki
+22:35:08.985 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=dub&providerId=sora
+22:35:09.063 I [ui] lifecycle resumed
+22:35:09.063 I [discord] foreground
+22:35:09.271 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:35:09.774 I [fetch] <- 404 29B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=sub&providerId=sora
+22:35:09.782 I [fetch] <- 404 29B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=dub&providerId=sora
+22:35:09.859 I [fetch] <- 200 947B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=dub&providerId=yuki
+22:35:09.936 I [fetch] <- 200 736B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=sub&providerId=yuki
+22:35:09.960 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=sub&providerId=yuki
+22:35:10.009 I [subtitle] choose · preference="en" saved=0 embedded=0
+22:35:10.071 I [resume] saved 1257s/1471s · zm 117
+22:35:10.420 I [fetch] <- 200 736B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=118&type=sub&providerId=yuki
+22:35:10.440 I [fetch] GET https://anikototv.to/ajax/server/list?servers=dzdxdnlvQS9meXI5N0JkSWM5OTlpZjBBM2VabW8yRGhWdjJFSjlNcE5LcC9UUm9LNE1vSW5mTTRhNDRyYjBkK214MUJIaGErcWVmVGRUczhKQnoxcDhMQmJqV3ZmZ0tRSklhYlJIRHVBWFlLS3ZnWTVhMldrcFF1amkvZ0ZEOFpuVXBsblRoOFd1OXZ5cGZ0TUFXRE1xT0NrSHZlbG5EOWRlMjdwY3d2MTE4PQ
+22:35:14.241 I [fetch] <- 200 3449B https://anikototv.to/ajax/server/list?servers=dzdxdnlvQS9meXI5N0JkSWM5OTlpZjBBM2VabW8yRGhWdjJFSjlNcE5LcC9UUm9LNE1vSW5mTTRhNDRyYjBkK214MUJIaGErcWVmVGRUczhKQnoxcDhMQmJqV3ZmZ0tRSklhYlJIRHVBWFlLS3ZnWTVhMldrcFF1amkvZ0ZEOFpuVXBsblRoOFd1OXZ5cGZ0TUFXRE1xT0NrSHZlbG5EOWRlMjdwY3d2MTE4PQ
+22:35:14.243 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrNHVJWFRVWWRWdU5JYnhuaU95bVRYTEJRL3UzbWRXZ2JkdlFZZytRdVJtRlFUYXJxUzY4TEpEM0FpL2UxNXJBaklob21oZzJBSEVhTm1lK2ZvN09pQm02T0RMUDd1ajZxdHFZdEIvV1NPanhnaVJQeStYeUpHR2ZSeXRBakFNVWtvdndkYVFlZ3dXL01GRGhzcFNkUWlVPQ
+22:35:14.244 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrNHVJWFRVWWRWdU5JYnhuaU95bVRYTEJRL3UzbWRXZ2JkdlFZZytRdVJtRmxOdkMvNEpKQjlGME5JVW9wblp0QStXVzhOTTJhU0JKZnZQdGRxVHFEME1va29sM3ZCZ3p4UEY2YmdhUXRyeVJnQ28waXJHUy9WenZpSlkraXBnS0U2MWlTc3ViQ2hKMGQyTzlBWnN3V1dVPQ
+22:35:14.244 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuMFI4cHhFK1d4dHFhUEs1YkIwNTFqV0ZBWHVydDNxcDhJQmdISEhkQnExMFMxYkJma1hTY0hYT1VjMFpraXZwWVpMQUxROTkrSkhaT0J5SUFUeVBTNzVrcm1hRExqbTNvQnB2UnZvaEVmY2swPQ
+22:35:14.245 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGxlYk51eHB3Sk45VUxnQ3FqUXYvRmpiTjkzWENWWUhWQjNMNjNvQjd4aG02b1FUTEtFUWVtS0UzUWRLaHBLNWE5bGwxT3RpN0R1VXZTL2RDd1ZYR3RJblZTUXBJZklZaFZXd0JEcWFJa3pBWUlrNE55dXpWMXgyaEdsSEJrbkZ5R1V5K3pYZDNuTisycjRXWVpCeTlD
+22:35:14.245 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuMGhNbS94cGpmaHhoZTl5Q2xiY0dMLzdiTGt6WGRBK1hLcTdOZVB3czJpK3pRS2EzQ2VxMlc4NzFKV0xWYWtBek0zYjJYVnNmRE5vNmtNTCtzR043dGxKcldXZGJuQ0FyK0pwNkU3SEJUS253PQ
+22:35:14.246 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGxlYk51eHB3Sk45VUxnQ3FqUXYvRk9PWEx6VGVqaHVQS2VYS2tvS1AxTHZxVkRxVjU3UGVZMk5OMm1KRXhRTC82ODhHK1lkdTNqQjN6ZE1JTDBoOHVQQlFnK1FJWXlvbjhDSkZhcEZRa29DcHRIVE9sRy9zRldvU1hBNzFrSGQ5RlNLRFlEdmFaSllDYmt1Q29TNVZI
+22:35:14.246 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuMDNIMzVyVlpvMDdWbThqS01uaXRtcVVnSGFWQ0NVSEhCSWtwL0oxZHBUTUpwM1dVckhEV3Z2d25pcDVIZm9xK1ZxbGZoREZvMDNjVG1sRDVaTmhEd20vNklZeVpWNGZnSVRZUnpzdGZJNzZRSUs0Z3Btc3dkQVdsQWxvVjNHNmVC
+22:35:14.247 I [fetch] GET https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuME1WMEpKN1JRY081TWdjekxJWSs0d3FGQkt2WjNsZks3VmRYSHd6cW1HRVVFS01ZRVcrUXdZRGxQYVhJaG9BZWNjY25IVXhTMUZJRU9kd3pRaU9vUEp5TWpGL2hPMnk4LzZGcVJtaDZIZHBPWVo5Zld1ZjZ0YkxUTkxTVHBqZ2Vy
+22:35:14.247 I [fetch] GET https://mapper.nekostream.site/api/mal/269/118/1729198513
+22:35:14.260 I [fetch] FAILED DioException [connection error]: The connection errored: Failed host lookup: 'mapper.nekostream.site' This indicates an error which most likely cannot be solved by the library.
+22:35:14.260 I Error: SocketException: Failed host lookup: 'mapper.nekostream.site' (OS Error: The requested name is valid, but no data of the requested type was found, errno = 11004)
+22:35:15.547 I [resume] saved 1261s/1471s · zm 117
+22:35:15.903 I [fetch] <- 200 299B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrNHVJWFRVWWRWdU5JYnhuaU95bVRYTEJRL3UzbWRXZ2JkdlFZZytRdVJtRlFUYXJxUzY4TEpEM0FpL2UxNXJBaklob21oZzJBSEVhTm1lK2ZvN09pQm02T0RMUDd1ajZxdHFZdEIvV1NPanhnaVJQeStYeUpHR2ZSeXRBakFNVWtvdndkYVFlZ3dXL01GRGhzcFNkUWlVPQ
+22:35:15.907 I [fetch] GET https://vidtube.site/stream/s-2/13910/dub
+22:35:17.006 I [fetch] <- 200 309B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGxlYk51eHB3Sk45VUxnQ3FqUXYvRk9PWEx6VGVqaHVQS2VYS2tvS1AxTHZxVkRxVjU3UGVZMk5OMm1KRXhRTC82ODhHK1lkdTNqQjN6ZE1JTDBoOHVQQlFnK1FJWXlvbjhDSkZhcEZRa29DcHRIVE9sRy9zRldvU1hBNzFrSGQ5RlNLRFlEdmFaSllDYmt1Q29TNVZI
+22:35:17.034 I [fetch] GET https://megaplay.buzz/videojs/stream/s-2/13910/sub
+22:35:17.422 I [fetch] <- 200 307B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuME1WMEpKN1JRY081TWdjekxJWSs0d3FGQkt2WjNsZks3VmRYSHd6cW1HRVVFS01ZRVcrUXdZRGxQYVhJaG9BZWNjY25IVXhTMUZJRU9kd3pRaU9vUEp5TWpGL2hPMnk4LzZGcVJtaDZIZHBPWVo5Zld1ZjZ0YkxUTkxTVHBqZ2Vy
+22:35:17.427 I [fetch] GET https://megaplay.buzz/stream/s-2/13910/sub?s=bcdn
+22:35:17.436 I [fetch] <- 200 300B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuMGhNbS94cGpmaHhoZTl5Q2xiY0dMLzdiTGt6WGRBK1hLcTdOZVB3czJpK3pRS2EzQ2VxMlc4NzFKV0xWYWtBek0zYjJYVnNmRE5vNmtNTCtzR043dGxKcldXZGJuQ0FyK0pwNkU3SEJUS253PQ
+22:35:17.448 I [fetch] GET https://megaplay.buzz/stream/s-2/13910/sub
+22:35:17.495 I [fetch] <- 200 307B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuMDNIMzVyVlpvMDdWbThqS01uaXRtcVVnSGFWQ0NVSEhCSWtwL0oxZHBUTUpwM1dVckhEV3Z2d25pcDVIZm9xK1ZxbGZoREZvMDNjVG1sRDVaTmhEd20vNklZeVpWNGZnSVRZUnpzdGZJNzZRSUs0Z3Btc3dkQVdsQWxvVjNHNmVC
+22:35:17.505 I [fetch] GET https://megaplay.buzz/stream/s-2/13910/dub?s=bcdn
+22:35:17.510 I [fetch] <- 200 299B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrNHVJWFRVWWRWdU5JYnhuaU95bVRYTEJRL3UzbWRXZ2JkdlFZZytRdVJtRmxOdkMvNEpKQjlGME5JVW9wblp0QStXVzhOTTJhU0JKZnZQdGRxVHFEME1va29sM3ZCZ3p4UEY2YmdhUXRyeVJnQ28waXJHUy9WenZpSlkraXBnS0U2MWlTc3ViQ2hKMGQyTzlBWnN3V1dVPQ
+22:35:17.512 I [fetch] GET https://vidtube.site/stream/s-2/13910/sub
+22:35:17.596 I [fetch] <- 200 5130B https://vidtube.site/stream/s-2/13910/dub
+22:35:17.609 I [fetch] GET https://vidtube.site/stream/getSources?id=135424&type=dub
+22:35:17.680 I [fetch] <- 200 5485B https://megaplay.buzz/videojs/stream/s-2/13910/sub
+22:35:17.683 I [fetch] GET https://megaplay.buzz/stream/getSourcesNew?id=135478&type=sub
+22:35:18.739 I [playback] _resolve · anikoto → over 20s budget, still listening for its answer (window resumed)
+22:35:18.751 I [playback] zm://anime/mal:269/ep/118 -> animex (2 streams)
+22:35:18.758 I [fetch] <- 200 273B https://vidtube.site/stream/getSources?id=135424&type=dub
+22:35:18.759 I [fetch] <- 200 300B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGdCT1JkdmlSZzZXQUg2ZjhSZ2RuMFI4cHhFK1d4dHFhUEs1YkIwNTFqV0ZBWHVydDNxcDhJQmdISEhkQnExMFMxYkJma1hTY0hYT1VjMFpraXZwWVpMQUxROTkrSkhaT0J5SUFUeVBTNzVrcm1hRExqbTNvQnB2UnZvaEVmY2swPQ
+22:35:18.759 I [fetch] <- 200 309B https://anikototv.to/ajax/server?get=MTF1dkFtaW9BRTZPbzJJRElFZUZrOWdjeldjOERLaWNMMXFNbVB3WUJqOGxlYk51eHB3Sk45VUxnQ3FqUXYvRmpiTjkzWENWWUhWQjNMNjNvQjd4aG02b1FUTEtFUWVtS0UzUWRLaHBLNWE5bGwxT3RpN0R1VXZTL2RDd1ZYR3RJblZTUXBJZklZaFZXd0JEcWFJa3pBWUlrNE55dXpWMXgyaEdsSEJrbkZ5R1V5K3pYZDNuTisycjRXWVpCeTlD
+22:35:18.759 I [fetch] <- 200 582B https://megaplay.buzz/stream/getSourcesNew?id=135478&type=sub
+22:35:18.781 I [fetch] GET https://megaplay.buzz/stream/s-2/13910/dub
+22:35:18.781 I [fetch] GET https://megaplay.buzz/videojs/stream/s-2/13910/dub
+22:35:18.950 I [fetch] <- 200 5309B https://megaplay.buzz/stream/s-2/13910/sub?s=bcdn
+22:35:18.953 I [fetch] GET https://megaplay.buzz/stream/getSourcesNew?id=135478&type=sub
+22:35:19.034 I [fetch] <- 200 5309B https://megaplay.buzz/stream/s-2/13910/sub
+22:35:19.035 I [fetch] <- 200 5309B https://megaplay.buzz/stream/s-2/13910/dub?s=bcdn
+22:35:19.036 I [fetch] <- 200 5130B https://vidtube.site/stream/s-2/13910/sub
+22:35:19.038 I [fetch] GET https://megaplay.buzz/stream/getSourcesNew?id=135478&type=sub
+22:35:19.038 I [fetch] GET https://megaplay.buzz/stream/getSourcesNew?id=135424&type=dub
+22:35:19.038 I [fetch] GET https://vidtube.site/stream/getSources?id=135478&type=sub
+22:35:19.039 I [fetch] <- 200 5309B https://megaplay.buzz/stream/s-2/13910/dub
+22:35:19.042 I [fetch] GET https://megaplay.buzz/stream/getSourcesNew?id=135424&type=dub
+22:35:19.151 I [fetch] <- 200 582B https://megaplay.buzz/stream/getSourcesNew?id=135478&type=sub
+22:35:20.163 I [fetch] <- 200 582B https://megaplay.buzz/stream/getSourcesNew?id=135478&type=sub
+22:35:20.163 I [fetch] <- 200 273B https://vidtube.site/stream/getSources?id=135478&type=sub
+22:35:20.163 I [fetch] <- 200 582B https://megaplay.buzz/stream/getSourcesNew?id=135424&type=dub
+22:35:20.163 I [fetch] <- 200 5485B https://megaplay.buzz/videojs/stream/s-2/13910/dub
+22:35:20.204 I [fetch] GET https://megaplay.buzz/stream/getSourcesNew?id=135424&type=dub
+22:35:20.394 I [fetch] <- 200 582B https://megaplay.buzz/stream/getSourcesNew?id=135424&type=dub
+22:35:20.563 I [resume] saved 1264s/1471s · zm 117
+22:35:21.575 I [fetch] <- 200 582B https://megaplay.buzz/stream/getSourcesNew?id=135424&type=dub
+22:35:25.601 I [resume] saved 1265s/1471s · zm 117
+22:35:31.042 I [resume] saved 1267s/1471s · zm 117
+22:35:40.123 I [ui] lifecycle inactive
+22:35:43.725 I [ui] lifecycle resumed
+22:35:43.725 I [discord] foreground
+22:35:44.909 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:35:49.459 I [ui] lifecycle inactive
+22:35:49.537 I [ui] lifecycle resumed
+22:35:49.537 I [discord] foreground
+22:35:50.074 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:36:41.733 I [player-route] pop didPop=true loading=false closeMode=confirm deadEnd=false
+22:36:41.733 I [detail-hero] uncovered trailer=false ready=false paused=true errored=true
+22:36:42.103 I [player-route] dispose ready=true loading=false active=https://fetch1.nexabloom.top/anime/d58072be2820e8682c0a27c0518e805e/211caf02bd521e8810cf8db74f86ca47/master.m3u8?token=<redacted> deadEnd=false
+22:36:42.103 I [player-lifecycle] cubit close start gen=3 active=https://fetch1.nexabloom.top/anime/d58072be2820e8682c0a27c0518e805e/211caf02bd521e8810cf8db74f86ca47/master.m3u8?token=<redacted>
+22:36:42.103 I [discord] clear scheduled in 2000ms
+22:36:42.103 I [player-lifecycle] native stop start
+22:36:42.103 I [player-lifecycle] native dispose start
+22:36:42.105 I [resume] saved 1269s/1471s · zm 117
+22:36:42.138 I [player-lifecycle] native stop done
+22:36:42.139 I [player-lifecycle] native dispose done
+22:36:43.643 I [discord] setBrowsing skipped (not logged in)
+22:36:45.228 I [discord] clear presence gateway=false
+22:36:45.495 I [trailer] manifest failed id=0c4IoCA5fY0 3760ms: VideoUnplayableException: Video '0c4IoCA5fY0' is unplayable.
+22:36:52.645 I [media] Native playback library initialized
+22:36:55.647 I [boot] detecting device
+22:36:55.656 I [boot] opening local settings and library
+22:36:55.715 I [boot] initializing trackers
+22:36:55.718 I [discord] start enabled=false loggedIn=false configured=true incognito=false foreground=true → not logged in
+22:36:55.742 I [boot] initializing source runtimes
+22:36:55.752 I [boot] loading enabled JavaScript sources
+22:36:55.752 I [ProviderRegistry] loadAll start · 43 total · 43 enabled
+22:36:57.136 I [ProviderRegistry] failed to load mewstream: NetworkException(404): Failed to download mewstream
+22:36:57.171 I [ProviderRegistry] loadAll done · 42 loaded · 1 skipped (mewstream)
+22:36:57.171 I [boot] restoring content mode
+22:36:57.171 I [active-source] _restore · saved="cs:Anilight" → fallback="allanime" (valid=54 validSet=[aiostreams, anikoto, animeparadise, animesalt, animesuge])
+22:36:57.198 I [boot] initializing downloads
+22:36:57.200 I ===== session <redacted> · v2.3.7 (build 23703) =====
+22:36:57.208 I [active-source] reapplySaved · "cs:Anilight" not yet valid
+22:36:57.209 I [metadata] home · kind=ZKind.anime · fetch
+22:36:57.926 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:36:58.327 I [desktop-extensions] ready
+22:36:58.406 I [metadata] home · kind=ZKind.anime · 8 rows · 1196ms
+22:36:58.504 I [active-source] reapplySaved · "cs:Anilight" not yet valid
+22:36:59.304 I [metadata] prefetch · kind=ZKind.movie · 7 rows · 898ms
+22:37:03.211 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:57612
+22:37:05.862 I [metadata] detail catalogue title="A Returner's Magic Should be Special Season 2" eps=11 2652ms
+22:37:05.863 I [source-repo] pickableSources · js=42 cs=21 ani=24 mihon=0 lnr=12 registrySupplement=1 → 94 pickable (rebuilt)
+22:37:05.876 I [source-matcher] _resolve · kind=ZKind.anime title="A Returner's Magic Should be Special Season 2" pinned=cs:Anikage
+22:37:05.876 I [source-matcher] matchOn · "cs:Anikage" → cached (pinned=true installed=true loaded=true)
+22:37:05.876 I [detail] source fetch start sourceId=cs:Anikage url=https://anikage.cc/9YByv2Gt2B
+22:37:08.689 I [detail] source fetch done title="A Returner's Magic Should be Special Season 2" eps=11 2812ms
+22:37:08.689 I [metadata] detail video cs:Anikage eps=11 (catalogue said 11) 5478ms
+22:37:08.689 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:61967
+22:37:09.956 I [metadata] detail catalogue title="Black Clover Season 2" eps=12 1266ms
+22:37:09.969 I [source-matcher] _resolve · kind=ZKind.anime title="Black Clover Season 2" pinned=cs:Anikage
+22:37:09.969 I [source-matcher] matchOn · "cs:Anikage" → cached (pinned=true installed=true loaded=true)
+22:37:09.970 I [detail] source fetch start sourceId=cs:Anikage url=https://anikage.cc/Ak9Q9Ncfbs
+22:37:10.914 I [detail] source fetch done title="Black Clover Season 2" eps=12 944ms
+22:37:10.914 I [metadata] detail video cs:Anikage eps=12 (catalogue said 12) 2224ms
+22:37:51.369 I [detail] load start url=zm://anime/mal:269 sourceId=zm cat=dub zmVideo=true
+22:37:51.369 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:37:51.369 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:37:51.369 I [discord] setBrowsing skipped (not logged in)
+22:37:51.856 I [metadata] detail catalogue title="Bleach" eps=366 486ms
+22:37:51.856 I [detail] load partial title="Bleach" eps=366 486ms
+22:37:51.856 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:37:51.856 I [metadata] detail onPartial eps=366 486ms
+22:37:51.868 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:37:51.869 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:37:51.869 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:37:51.894 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:37:51.918 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:37:51.931 I [fetch] POST https://graphql.animex.one/graphql
+22:37:51.931 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:37:52.581 I [playback] warm-up · animex for zm://anime/mal:269/ep/117 (dub)
+22:37:52.581 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:37:58.831 I [trailer] manifest failed id=0c4IoCA5fY0 6983ms: VideoUnplayableException: Video '0c4IoCA5fY0' is unplayable.
+22:37:58.831 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:37:59.195 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:37:59.203 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:37:59.247 E [detail] source fetch failed 7377ms: type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 I [app] [detail] source fetch failed 7377ms: type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 E type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:37:59.247 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:37:59.247 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:37:59.247 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:37:59.247 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:37:59.247 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:37:59.247 E <asynchronous suspension>
+22:37:59.247 I [app] <asynchronous suspension>
+22:37:59.247 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:37:59.247 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:37:59.247 E <asynchronous suspension>
+22:37:59.247 I [app] <asynchronous suspension>
+22:37:59.247 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:37:59.247 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:37:59.247 E <asynchronous suspension>
+22:37:59.247 I [app] <asynchronous suspension>
+22:37:59.247 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:37:59.247 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:37:59.247 E <asynchronous suspension>
+22:37:59.247 I [app] <asynchronous suspension>
+22:37:59.247 E 
+22:37:59.247 I [app] 
+22:37:59.247 E [detail] load failed offline=false limited=null 7877ms: type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 I [app] [detail] load failed offline=false limited=null 7877ms: type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 E type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:37:59.247 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:37:59.247 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:37:59.247 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:37:59.247 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:37:59.248 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:37:59.248 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:37:59.248 E <asynchronous suspension>
+22:37:59.248 I [app] <asynchronous suspension>
+22:37:59.248 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:37:59.248 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:37:59.248 E <asynchronous suspension>
+22:37:59.248 I [app] <asynchronous suspension>
+22:37:59.248 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:37:59.248 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:37:59.248 E <asynchronous suspension>
+22:37:59.248 I [app] <asynchronous suspension>
+22:37:59.248 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:37:59.248 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:37:59.248 E <asynchronous suspension>
+22:37:59.248 I [app] <asynchronous suspension>
+22:37:59.248 E 
+22:37:59.248 I [app] 
+22:37:59.253 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:37:59.314 I [fetch] POST https://graphql.animex.one/graphql
+22:37:59.314 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:37:59.643 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:37:59.944 I [seasons] 269 → 2 seasons (1,17)
+22:38:00.088 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:00.399 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:38:00.399 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=sora
+22:38:00.399 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=yuki
+22:38:00.399 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=sora
+22:38:01.164 I [fetch] <- 200 736B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:38:01.212 I [fetch] <- 404 29B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=sora
+22:38:01.217 I [fetch] <- 200 947B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=dub&providerId=yuki
+22:38:01.221 I [fetch] <- 404 29B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=sora
+22:38:01.238 I [fetch] GET https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:38:01.612 E Bad state: Cannot emit new states after calling close
+22:38:01.612 I [app] Bad state: Cannot emit new states after calling close
+22:38:01.612 E #0      BlocBase.emit (package:bloc/src/bloc_base.dart:100)
+22:38:01.612 I [app] #0      BlocBase.emit (package:bloc/src/bloc_base.dart:100)
+22:38:01.612 E #1      SourceSelectCubit.selectSource (package:watch_app/features/detail/cubit/source_select_cubit.dart:234)
+22:38:01.612 I [app] #1      SourceSelectCubit.selectSource (package:watch_app/features/detail/cubit/source_select_cubit.dart:234)
+22:38:01.612 E #2      _MatchLineState._pickSource.<anonymous closure> (package:watch_app/features/detail/wrong_title_sheet.dart:139)
+22:38:01.612 I [app] #2      _MatchLineState._pickSource.<anonymous closure> (package:watch_app/features/detail/wrong_title_sheet.dart:139)
+22:38:01.612 E #3      SourceSwitcher.showPicker.<anonymous closure>.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:806)
+22:38:01.612 I [app] #3      SourceSwitcher.showPicker.<anonymous closure>.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:806)
+22:38:01.612 E #4      _SourcePickerSheetState._rowFor.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:885)
+22:38:01.612 I [app] #4      _SourcePickerSheetState._rowFor.<anonymous closure> (package:watch_app/core/ui/source_switcher.dart:885)
+22:38:01.612 E #5      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224)
+22:38:01.612 I [app] #5      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224)
+22:38:01.612 E #6      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362)
+22:38:01.612 I [app] #6      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362)
+22:38:01.612 E #7      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758)
+22:38:01.612 I [app] #7      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758)
+22:38:01.612 E #8      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383)
+22:38:01.612 I [app] #8      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383)
+22:38:01.612 E #9      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353)
+22:38:01.612 I [app] #9      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353)
+22:38:01.612 E #10     GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173)
+22:38:01.612 I [app] #10     GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173)
+22:38:01.612 E #11     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542)
+22:38:01.612 I [app] #11     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542)
+22:38:01.700 I [fetch] <- 200 736B https://pp.animex.one/rest/api/sources?id=bleach-s2dnk&epNum=117&type=sub&providerId=yuki
+22:38:06.592 I [detail] load start url=zm://anime/mal:269 sourceId=zm cat=dub zmVideo=true
+22:38:06.592 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:38:06.592 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:38:06.603 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:38:07.002 I [metadata] detail catalogue title="Bleach" eps=366 409ms
+22:38:07.002 I [detail] load partial title="Bleach" eps=366 410ms
+22:38:07.002 I [metadata] detail onPartial eps=366 409ms
+22:38:07.014 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:38:07.014 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:38:07.014 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:38:07.014 I [fetch] POST https://graphql.animex.one/graphql
+22:38:07.014 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:07.039 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:38:07.056 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:38:08.365 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:08.468 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:38:08.494 E [detail] source fetch failed 1479ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 I [app] [detail] source fetch failed 1479ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:08.494 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:08.494 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:08.494 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:08.494 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:08.494 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:08.494 E <asynchronous suspension>
+22:38:08.494 I [app] <asynchronous suspension>
+22:38:08.494 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:08.494 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:08.494 E <asynchronous suspension>
+22:38:08.494 I [app] <asynchronous suspension>
+22:38:08.494 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:08.494 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:08.494 E <asynchronous suspension>
+22:38:08.494 I [app] <asynchronous suspension>
+22:38:08.494 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:08.494 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:08.494 E <asynchronous suspension>
+22:38:08.494 I [app] <asynchronous suspension>
+22:38:08.494 E 
+22:38:08.494 I [app] 
+22:38:08.494 E [detail] load failed offline=false limited=null 1901ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 I [app] [detail] load failed offline=false limited=null 1901ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:08.494 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:08.494 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:08.494 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:08.495 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:08.495 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:08.495 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:08.495 E <asynchronous suspension>
+22:38:08.495 I [app] <asynchronous suspension>
+22:38:08.495 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:08.495 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:08.495 E <asynchronous suspension>
+22:38:08.495 I [app] <asynchronous suspension>
+22:38:08.495 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:08.495 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:08.495 E <asynchronous suspension>
+22:38:08.495 I [app] <asynchronous suspension>
+22:38:08.495 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:08.495 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:08.495 E <asynchronous suspension>
+22:38:08.495 I [app] <asynchronous suspension>
+22:38:08.495 E 
+22:38:08.495 I [app] 
+22:38:08.502 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:38:11.290 I [detail] load start url=zm://anime/mal:269 sourceId=zm cat=dub zmVideo=true
+22:38:11.290 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:38:11.290 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:38:11.300 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:38:12.009 I [metadata] detail catalogue title="Bleach" eps=366 719ms
+22:38:12.009 I [detail] load partial title="Bleach" eps=366 720ms
+22:38:12.009 I [metadata] detail onPartial eps=366 719ms
+22:38:12.023 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:38:12.023 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:38:12.023 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:38:12.048 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:38:12.063 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:38:12.075 I [fetch] POST https://graphql.animex.one/graphql
+22:38:12.075 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:12.931 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:38:14.453 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:14.479 E [detail] source fetch failed 2456ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.479 I [app] [detail] source fetch failed 2456ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.479 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.479 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.479 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:14.479 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:14.479 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:14.480 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:14.480 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:14.480 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:14.480 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:14.480 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:14.480 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E 
+22:38:14.480 I [app] 
+22:38:14.480 E [detail] load failed offline=false limited=null 3189ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.480 I [app] [detail] load failed offline=false limited=null 3189ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.480 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.480 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:14.480 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:14.480 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:14.480 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:14.480 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:14.480 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:14.480 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:14.480 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:14.480 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:14.480 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:14.480 E <asynchronous suspension>
+22:38:14.480 I [app] <asynchronous suspension>
+22:38:14.480 E 
+22:38:14.480 I [app] 
+22:38:14.495 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:38:16.566 I [detail] load start url=zm://anime/mal:269 sourceId=zm cat=dub zmVideo=true
+22:38:16.566 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:38:16.566 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:38:16.574 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:38:16.990 I [metadata] detail catalogue title="Bleach" eps=366 423ms
+22:38:16.990 I [detail] load partial title="Bleach" eps=366 424ms
+22:38:16.990 I [metadata] detail onPartial eps=366 424ms
+22:38:17.003 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:38:17.003 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:38:17.003 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:38:17.028 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:38:17.044 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:38:17.055 I [fetch] POST https://graphql.animex.one/graphql
+22:38:17.055 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:18.003 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:18.198 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:38:18.229 E [detail] source fetch failed 1225ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.229 I [app] [detail] source fetch failed 1225ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.229 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.229 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.229 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:18.229 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:18.229 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:18.229 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:18.229 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:18.229 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:18.229 E <asynchronous suspension>
+22:38:18.229 I [app] <asynchronous suspension>
+22:38:18.229 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:18.229 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:18.229 E <asynchronous suspension>
+22:38:18.229 I [app] <asynchronous suspension>
+22:38:18.229 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:18.229 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:18.229 E <asynchronous suspension>
+22:38:18.229 I [app] <asynchronous suspension>
+22:38:18.229 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:18.229 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:18.229 E <asynchronous suspension>
+22:38:18.230 I [app] <asynchronous suspension>
+22:38:18.230 E 
+22:38:18.230 I [app] 
+22:38:18.230 E [detail] load failed offline=false limited=null 1663ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.230 I [app] [detail] load failed offline=false limited=null 1663ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.230 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.230 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:18.230 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:18.230 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:18.230 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:18.230 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:18.230 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:18.230 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:18.230 E <asynchronous suspension>
+22:38:18.230 I [app] <asynchronous suspension>
+22:38:18.230 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:18.230 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:18.230 E <asynchronous suspension>
+22:38:18.230 I [app] <asynchronous suspension>
+22:38:18.230 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:18.230 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:18.230 E <asynchronous suspension>
+22:38:18.230 I [app] <asynchronous suspension>
+22:38:18.230 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:18.230 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:18.230 E <asynchronous suspension>
+22:38:18.230 I [app] <asynchronous suspension>
+22:38:18.230 E 
+22:38:18.230 I [app] 
+22:38:18.235 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:38:21.925 I [source-matcher] matchOn · "anikoto" → cached (pinned=false installed=true loaded=true)
+22:38:21.927 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:38:21.927 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:38:21.927 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:38:22.333 I [metadata] detail catalogue title="Bleach" eps=366 406ms
+22:38:22.333 I [metadata] detail onPartial eps=366 406ms
+22:38:22.346 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anikoto
+22:38:22.346 I [source-matcher] matchOn · "anikoto" → cached (pinned=true installed=true loaded=true)
+22:38:22.346 I [detail] source fetch start sourceId=anikoto url=bleach-yaa9n
+22:38:22.346 I [fetch] GET https://anikototv.to/watch/bleach-yaa9n
+22:38:23.559 I [fetch] <- 200 86303B https://anikototv.to/watch/bleach-yaa9n
+22:38:23.568 I [fetch] GET https://anikototv.to/ajax/episode/list/1057
+22:38:24.405 I [fetch] <- 200 205886B https://anikototv.to/ajax/episode/list/1057
+22:38:24.434 I [detail] source fetch done title="Bleach" eps=366 2087ms
+22:38:24.434 I [metadata] detail video anikoto eps=366 (catalogue said 366) 2506ms
+22:38:24.438 I [detail] refresh success title="Bleach" eps=366 2511ms
+22:38:24.438 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:38:24.470 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anikoto
+22:38:24.489 I [source-matcher] matchOn · "anikoto" → cached (pinned=true installed=true loaded=true)
+22:38:24.510 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:38:27.414 I [source-matcher] matchOn · "anistream" → cached (pinned=false installed=true loaded=true)
+22:38:27.414 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:38:27.414 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:38:27.414 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:38:27.768 I [metadata] detail catalogue title="Bleach" eps=366 354ms
+22:38:27.768 I [detail] refresh partial title="Bleach" eps=366 354ms
+22:38:27.768 I [metadata] detail onPartial eps=366 354ms
+22:38:27.781 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anistream
+22:38:27.781 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:38:27.781 I [detail] source fetch start sourceId=anistream url=bleach-s2dnk
+22:38:27.782 I [fetch] POST https://graphql.animex.one/graphql
+22:38:27.782 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:28.571 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:38:29.314 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:29.349 E [detail] source fetch failed 1568ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 I [app] [detail] source fetch failed 1568ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:29.349 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:29.349 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:29.349 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:29.349 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:29.349 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:29.349 E <asynchronous suspension>
+22:38:29.349 I [app] <asynchronous suspension>
+22:38:29.349 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:29.349 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:29.349 E <asynchronous suspension>
+22:38:29.349 I [app] <asynchronous suspension>
+22:38:29.349 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:29.349 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:29.349 E <asynchronous suspension>
+22:38:29.349 I [app] <asynchronous suspension>
+22:38:29.349 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:29.349 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:29.349 E <asynchronous suspension>
+22:38:29.349 I [app] <asynchronous suspension>
+22:38:29.349 E 
+22:38:29.349 I [app] 
+22:38:29.349 E [detail] refresh failed 1935ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 I [app] [detail] refresh failed 1935ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:29.349 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:29.350 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:29.350 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:29.350 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:29.350 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:29.350 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:29.350 E <asynchronous suspension>
+22:38:29.350 I [app] <asynchronous suspension>
+22:38:29.350 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:29.350 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:29.350 E <asynchronous suspension>
+22:38:29.350 I [app] <asynchronous suspension>
+22:38:29.350 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:29.350 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:29.350 E <asynchronous suspension>
+22:38:29.350 I [app] <asynchronous suspension>
+22:38:29.350 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:29.350 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:29.350 E <asynchronous suspension>
+22:38:29.350 I [app] <asynchronous suspension>
+22:38:29.350 E 
+22:38:29.350 I [app] 
+22:38:39.171 I [source-matcher] matchOn · "animex" → cached (pinned=false installed=true loaded=true)
+22:38:39.171 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:38:39.171 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:38:39.171 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:38:39.652 I [metadata] detail catalogue title="Bleach" eps=366 481ms
+22:38:39.652 I [detail] refresh partial title="Bleach" eps=366 481ms
+22:38:39.652 I [metadata] detail onPartial eps=366 481ms
+22:38:39.665 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:38:39.665 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:38:39.665 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:38:39.665 I [fetch] POST https://graphql.animex.one/graphql
+22:38:39.665 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:40.507 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:38:41.406 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:38:41.433 E [detail] source fetch failed 1767ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.433 I [app] [detail] source fetch failed 1767ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.433 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.433 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.433 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:41.433 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:41.433 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:41.434 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:41.434 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:41.434 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:41.434 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:41.434 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:41.434 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E 
+22:38:41.434 I [app] 
+22:38:41.434 E [detail] refresh failed 2262ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.434 I [app] [detail] refresh failed 2262ms: type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.434 E type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.434 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:38:41.434 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:41.434 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:38:41.434 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:41.434 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:38:41.434 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:41.434 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:41.434 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:41.434 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:41.434 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:38:41.434 E <asynchronous suspension>
+22:38:41.434 I [app] <asynchronous suspension>
+22:38:41.434 E 
+22:38:41.434 I [app] 
+22:38:45.170 I [discord] setBrowsing skipped (not logged in)
+22:38:57.844 I [ui] lifecycle inactive
+22:39:22.040 I [ui] lifecycle resumed
+22:39:22.040 I [discord] foreground
+22:39:22.322 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:39:22.521 I [ui] lifecycle inactive
+22:41:43.109 I [ui] lifecycle resumed
+22:41:43.109 I [discord] foreground
+22:41:43.551 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:41:49.024 I [ui] lifecycle inactive
+22:41:50.081 I [ui] lifecycle resumed
+22:41:50.081 I [discord] foreground
+22:41:50.334 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:41:50.933 I [ui] lifecycle inactive
+22:42:25.526 I [ui] lifecycle resumed
+22:42:25.526 I [discord] foreground
+22:42:25.747 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:42:31.549 I [ui] lifecycle inactive
+22:47:07.262 I [ui] lifecycle resumed
+22:47:07.262 I [discord] foreground
+22:47:07.524 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:47:08.113 I [ui] lifecycle inactive
+22:48:06.977 I [ui] lifecycle resumed
+22:48:06.977 I [discord] foreground
+22:48:07.203 I [series_groups] cloud pull failed: PostgrestException(message: Not found, code: 404, details: Not Found, hint: null)
+22:48:19.549 I [ProviderRegistry] installed animex v1.1.2 from https://raw.githubusercontent.com/akshansh1998/zangansh/main/index.json
+22:48:19.953 I [ProviderRegistry] installed anistream v1.1.2 from https://raw.githubusercontent.com/akshansh1998/zangansh/main/index.json
+22:48:47.316 I [detail] load start url=zm://anime/mal:269 sourceId=zm cat=dub zmVideo=true
+22:48:47.316 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:48:47.316 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:48:47.316 I [discord] setBrowsing skipped (not logged in)
+22:48:48.334 I [metadata] detail catalogue title="Bleach" eps=366 1017ms
+22:48:48.334 I [detail] load partial title="Bleach" eps=366 1018ms
+22:48:48.334 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:48:48.334 I [metadata] detail onPartial eps=366 1017ms
+22:48:48.335 I [source-repo] pickableSources · js=42 cs=21 ani=24 mihon=0 lnr=12 registrySupplement=1 → 94 pickable (rebuilt)
+22:48:48.348 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:48:48.348 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:48:48.348 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:48:48.373 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:48:48.393 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:48:48.406 I [fetch] POST https://graphql.animex.one/graphql
+22:48:48.406 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:48:49.156 I [playback] warm-up · animex for zm://anime/mal:269/ep/117 (dub)
+22:48:49.156 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:48:49.301 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:48:50.298 I [trailer] manifest failed id=0c4IoCA5fY0 1966ms: VideoUnplayableException: Video '0c4IoCA5fY0' is unplayable.
+22:48:50.298 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:48:50.552 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:48:50.577 E [detail] source fetch failed 2228ms: type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 I [app] [detail] source fetch failed 2228ms: type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 E type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:48:50.577 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:48:50.577 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:48:50.577 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:48:50.577 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:48:50.577 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:48:50.577 E <asynchronous suspension>
+22:48:50.577 I [app] <asynchronous suspension>
+22:48:50.577 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:48:50.577 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:48:50.577 E <asynchronous suspension>
+22:48:50.577 I [app] <asynchronous suspension>
+22:48:50.577 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:48:50.577 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:48:50.577 E <asynchronous suspension>
+22:48:50.577 I [app] <asynchronous suspension>
+22:48:50.577 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:48:50.577 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:48:50.577 E <asynchronous suspension>
+22:48:50.577 I [app] <asynchronous suspension>
+22:48:50.577 E 
+22:48:50.577 I [app] 
+22:48:50.577 E [detail] load failed offline=false limited=null 3261ms: type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 I [app] [detail] load failed offline=false limited=null 3261ms: type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 E type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:48:50.577 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:48:50.577 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:48:50.577 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:48:50.577 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:48:50.577 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:48:50.577 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:48:50.577 E <asynchronous suspension>
+22:48:50.577 I [app] <asynchronous suspension>
+22:48:50.577 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:48:50.577 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:48:50.577 E <asynchronous suspension>
+22:48:50.578 I [app] <asynchronous suspension>
+22:48:50.578 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:48:50.578 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:48:50.578 E <asynchronous suspension>
+22:48:50.578 I [app] <asynchronous suspension>
+22:48:50.578 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:48:50.578 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:48:50.578 E <asynchronous suspension>
+22:48:50.578 I [app] <asynchronous suspension>
+22:48:50.578 E 
+22:48:50.578 I [app] 
+22:48:50.593 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:48:50.771 I [fetch] POST https://graphql.animex.one/graphql
+22:48:50.771 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:48:51.232 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:48:52.396 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:48:55.030 I [source-matcher] matchOn · "anikoto" → cached (pinned=false installed=true loaded=true)
+22:48:55.032 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:48:55.032 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:48:55.032 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:48:55.441 I [metadata] detail catalogue title="Bleach" eps=366 408ms
+22:48:55.441 I [metadata] detail onPartial eps=366 408ms
+22:48:55.454 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anikoto
+22:48:55.454 I [source-matcher] matchOn · "anikoto" → cached (pinned=true installed=true loaded=true)
+22:48:55.454 I [detail] source fetch start sourceId=anikoto url=bleach-yaa9n
+22:48:55.454 I [fetch] GET https://anikototv.to/watch/bleach-yaa9n
+22:48:58.102 I [fetch] <- 200 86303B https://anikototv.to/watch/bleach-yaa9n
+22:48:58.123 I [fetch] GET https://anikototv.to/ajax/episode/list/1057
+22:48:58.951 I [fetch] <- 200 205886B https://anikototv.to/ajax/episode/list/1057
+22:48:59.001 I [detail] source fetch done title="Bleach" eps=366 3547ms
+22:48:59.001 I [metadata] detail video anikoto eps=366 (catalogue said 366) 3969ms
+22:48:59.007 I [detail] refresh success title="Bleach" eps=366 3974ms
+22:48:59.007 I [detail] enrich start title="Bleach" type=ProviderType.anime malId=269 tmdbId=null eps=366
+22:48:59.041 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anikoto
+22:48:59.059 I [source-matcher] matchOn · "anikoto" → cached (pinned=true installed=true loaded=true)
+22:48:59.081 I [detail-hero] trailer id=0c4IoCA5fY0 has no stream
+22:49:01.996 I [source-matcher] matchOn · "animex" → cached (pinned=false installed=true loaded=true)
+22:49:01.996 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:49:01.996 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:49:01.996 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:49:02.312 I [metadata] detail catalogue title="Bleach" eps=366 315ms
+22:49:02.312 I [detail] refresh partial title="Bleach" eps=366 315ms
+22:49:02.312 I [metadata] detail onPartial eps=366 315ms
+22:49:02.324 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=animex
+22:49:02.324 I [source-matcher] matchOn · "animex" → cached (pinned=true installed=true loaded=true)
+22:49:02.324 I [detail] source fetch start sourceId=animex url=bleach-s2dnk
+22:49:02.325 I [fetch] POST https://graphql.animex.one/graphql
+22:49:02.325 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:49:03.139 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:49:04.062 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:49:04.084 E [detail] source fetch failed 1760ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.084 I [app] [detail] source fetch failed 1760ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.084 E type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.084 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.084 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:04.084 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:04.084 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:04.084 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:04.084 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:04.085 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:04.085 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:04.085 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:04.085 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E 
+22:49:04.085 I [app] 
+22:49:04.085 E [detail] refresh failed 2088ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.085 I [app] [detail] refresh failed 2088ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.085 E type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.085 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:49:04.085 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:04.085 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:04.085 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:04.085 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:04.085 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:04.085 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:04.085 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:04.085 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:04.085 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:04.085 E <asynchronous suspension>
+22:49:04.085 I [app] <asynchronous suspension>
+22:49:04.085 E 
+22:49:04.085 I [app] 
+22:49:10.605 I [source-matcher] matchOn · "anistream" → cached (pinned=false installed=true loaded=true)
+22:49:10.606 I [detail] refresh start dropCache=false url=zm://anime/mal:269
+22:49:10.606 I [detail] route metadata url=zm://anime/mal:269 sourceId=zm
+22:49:10.606 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:269
+22:49:11.114 I [metadata] detail catalogue title="Bleach" eps=366 508ms
+22:49:11.114 I [detail] refresh partial title="Bleach" eps=366 508ms
+22:49:11.114 I [metadata] detail onPartial eps=366 508ms
+22:49:11.130 I [source-matcher] _resolve · kind=ZKind.anime title="Bleach" pinned=anistream
+22:49:11.130 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:49:11.130 I [detail] source fetch start sourceId=anistream url=bleach-s2dnk
+22:49:11.131 I [fetch] POST https://graphql.animex.one/graphql
+22:49:11.131 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:49:12.081 I [fetch] <- 200 1435B https://graphql.animex.one/graphql
+22:49:12.795 I [fetch] <- 200 333068B https://api.anistream.one/rest/api/episodes?id=bleach-s2dnk
+22:49:12.824 E [detail] source fetch failed 1694ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.824 I [app] [detail] source fetch failed 1694ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.824 E type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.824 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.824 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:12.824 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:12.824 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:12.825 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:12.825 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:12.825 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:12.825 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:12.825 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:12.825 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E 
+22:49:12.825 I [app] 
+22:49:12.825 E [detail] refresh failed 2219ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.825 I [app] [detail] refresh failed 2219ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.825 E type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.825 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:49:12.825 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:12.825 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:12.825 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:12.825 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:12.825 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:12.825 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:12.825 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:12.825 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:12.825 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:12.825 E <asynchronous suspension>
+22:49:12.825 I [app] <asynchronous suspension>
+22:49:12.825 E 
+22:49:12.825 I [app] 
+22:49:13.920 I [discord] setBrowsing skipped (not logged in)
+22:49:16.441 I [detail] load start url=zm://anime/mal:16498 sourceId=zm cat=dub zmVideo=true
+22:49:16.441 I [detail] route metadata url=zm://anime/mal:16498 sourceId=zm
+22:49:16.441 I [metadata] detail start kind=ZKind.anime via=anime key=anime:mal:16498
+22:49:16.441 I [discord] setBrowsing skipped (not logged in)
+22:49:16.842 I [metadata] detail catalogue title="Attack on Titan" eps=25 400ms
+22:49:16.842 I [detail] load partial title="Attack on Titan" eps=25 400ms
+22:49:16.842 I [detail] enrich start title="Attack on Titan" type=ProviderType.anime malId=16498 tmdbId=null eps=25
+22:49:16.842 I [metadata] detail onPartial eps=25 400ms
+22:49:16.855 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:49:16.855 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:49:16.855 I [detail] source fetch start sourceId=anistream url=attack-on-titan-2jqd0
+22:49:16.878 I [source-matcher] _resolve · kind=ZKind.anime title="Attack on Titan" pinned=anistream
+22:49:16.887 I [trailer] manifest failed id=LHtdKWJdif4	 29ms: Invalid argument (idOrUrl): Invalid YouTube video ID or URL: "LHtdKWJdif4\t"
+22:49:16.887 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:49:16.887 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:49:16.901 I [fetch] POST https://graphql.animex.one/graphql
+22:49:16.902 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:49:17.572 I [playback] warm-up · anistream for zm://anime/mal:16498/ep/1 (dub)
+22:49:17.572 I [source-matcher] matchOn · "anistream" → cached (pinned=true installed=true loaded=true)
+22:49:17.735 I [fetch] <- 200 1742B https://graphql.animex.one/graphql
+22:49:18.273 I [fetch] <- 200 20416B https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:49:18.380 E [detail] source fetch failed 1524ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 I [app] [detail] source fetch failed 1524ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 E type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:18.380 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:18.380 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:18.380 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:18.380 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:18.380 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:18.380 E <asynchronous suspension>
+22:49:18.380 I [app] <asynchronous suspension>
+22:49:18.380 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:18.380 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:18.380 E <asynchronous suspension>
+22:49:18.380 I [app] <asynchronous suspension>
+22:49:18.380 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:18.380 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:18.380 E <asynchronous suspension>
+22:49:18.380 I [app] <asynchronous suspension>
+22:49:18.380 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:18.380 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:18.380 E <asynchronous suspension>
+22:49:18.380 I [app] <asynchronous suspension>
+22:49:18.380 E 
+22:49:18.380 I [app] 
+22:49:18.380 E [detail] load failed offline=false limited=null 1939ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 I [app] [detail] load failed offline=false limited=null 1939ms: type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 E type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 I [app] type 'int' is not a subtype of type 'String?' in type cast
+22:49:18.380 E #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:18.380 I [app] #0      _$MediaDetailFromJson (package:watch_app/core/models/media_detail.g.dart:40)
+22:49:18.380 E #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:18.380 I [app] #1      new MediaDetail.fromJson (package:watch_app/core/models/media_detail.dart:203)
+22:49:18.380 E #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:18.380 I [app] #2      JsProvider.getDetail (package:watch_app/core/provider/provider_manager.dart:1016)
+22:49:18.380 E <asynchronous suspension>
+22:49:18.380 I [app] <asynchronous suspension>
+22:49:18.380 E #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:18.380 I [app] #3      SourceRepository.detail (package:watch_app/core/repository/source_repository.dart:993)
+22:49:18.380 E <asynchronous suspension>
+22:49:18.380 I [app] <asynchronous suspension>
+22:49:18.380 E #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:18.380 I [app] #4      MetadataRepository.detail (package:watch_app/core/zmode/metadata_repository.dart:883)
+22:49:18.380 E <asynchronous suspension>
+22:49:18.380 I [app] <asynchronous suspension>
+22:49:18.380 E #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:18.380 I [app] #5      Future.any.onValue (dart:async/future.dart:658)
+22:49:18.381 E <asynchronous suspension>
+22:49:18.381 I [app] <asynchronous suspension>
+22:49:18.381 E 
+22:49:18.381 I [app] 
+22:49:18.401 I [detail-hero] trailer id=LHtdKWJdif4	 has no stream
+22:49:18.497 I [fetch] POST https://graphql.animex.one/graphql
+22:49:18.498 I [fetch] GET https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:49:19.018 I [fetch] <- 200 1742B https://graphql.animex.one/graphql
+22:49:19.234 I [fetch] <- 200 20416B https://api.anistream.one/rest/api/episodes?id=attack-on-titan-2jqd0
+22:49:19.249 I [fetch] GET https://api.anistream.one/rest/api/sources?id=attack-on-titan-2jqd0&epNum=1&type=sub&providerId=yuki
+22:49:19.249 I [fetch] GET https://api.anistream.one/rest/api/sources?id=attack-on-titan-2jqd0&epNum=1&type=sub&providerId=zuna
+22:49:19.249 I [fetch] GET https://api.anistream.one/rest/api/sources?id=attack-on-titan-2jqd0&epNum=1&type=dub&providerId=yuki
+22:49:19.838 I [fetch] <- 200 1901B https://api.anistream.one/rest/api/sources?id=attack-on-titan-2jqd0&epNum=1&type=sub&providerId=yuki
+22:49:20.086 I [fetch] <- 200 2112B https://api.anistream.one/rest/api/sources?id=attack-on-titan-2jqd0&epNum=1&type=dub&providerId=yuki
+22:49:20.248 I [fetch] <- 200 517B https://api.anistream.one/rest/api/sources?id=attack-on-titan-2jqd0&epNum=1&type=sub&providerId=zuna
+22:49:20.250 I [seasons] 16498 → 4 seasons (1,2,3,4)
+22:49:23.832 I [playback] warm-up · anistream cancelled (page closed)
+22:49:23.832 I [discord] setBrowsing skipped (not logged in)
