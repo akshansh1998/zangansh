@@ -205,7 +205,7 @@ function getDetail(url, opts) {
         title: String(epTitle),
         url: 'anistream://' + slug + '|' + epNum, 
         });
-
+    }
     return {
         id: String(slug),
         title: String(anime.titleEnglish || anime.titleRomaji || slug),
