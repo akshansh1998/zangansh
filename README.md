@@ -6,7 +6,7 @@ Custom JavaScript streaming provider repository for the **Zangetsu** app. Source
 1. Open Zangetsu → **Settings** → **Sources** → **Add repo**
 2. Paste the manifest URL:
    ```text
-   [https://raw.githubusercontent.com/akshansh1998/zangansh/main/index.json](https://raw.githubusercontent.com/akshansh1998/zangansh/main/index.json)
+   https://raw.githubusercontent.com/akshansh1998/zangansh/main/index.json
    ```
 3. Tap **Install** next to the sources you want.
 
