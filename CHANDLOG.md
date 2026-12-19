@@ -2,6 +2,13 @@
 
 All notable changes to the **Zangansh** Zangetsu provider repository are documented in this file.
 
+
+## [1.1.2] — 2026-12-19
+
+### Fixed
+- **AnimeX episodes Origin/Referer mismatch:** changed the return body of both sources.
+
+
 ## [1.1.1] — 2026-12-19
 
 ### Fixed
