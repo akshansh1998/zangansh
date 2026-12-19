@@ -27,7 +27,6 @@
         "type": "anime",
         "lang": "en",
         "file": "providers/anikoto.js",
-        "logo": "icons/anikoto.png",
         "nsfw": false
     }
   ]
