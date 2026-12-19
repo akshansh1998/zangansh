@@ -1,27 +1,26 @@
-// AnimeX — Direct anime source. Site: https://animex.one
-// Catalog/details via graphql.animex.one; episodes via api.anistream.one;
-// streams via pp.animex.one (yuki + sora for sub & dub, with sub-to-dub
-// subtitle fallback).
+// AniStream — Anime source. Site: https://anistream.one
+// Catalog/details via graphql.animex.one; episodes & direct sources via
+// api.anistream.one (yuki for sub/dub, zuna as sub fallback, with sub-to-dub
+// subtitle fallback and full per-episode metadata).
 
 var SOURCE_ID =
   typeof __SOURCE_ID !== "undefined" && __SOURCE_ID
     ? String(__SOURCE_ID)
-    : "animex";
+    : "anistream";
 
-var SITE = "https://animex.one";
+var SITE = "https://anistream.one";
 var GRAPHQL_URL = "https://graphql.animex.one/graphql";
-var EPISODES_BASE = "https://api.anistream.one/rest/api";
-var SOURCES_BASE = "https://pp.animex.one/rest/api";
+var REST_BASE = "https://api.anistream.one/rest/api";
 var UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-  "(KHTML, like Gecko) Chrome/120.0 Safari/537.36";
+  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
 function getInfo() {
   return {
-    name: "AnimeX",
+    name: "AniStream",
     lang: "en",
     baseUrl: SITE,
-    logo: SITE + "/favicon.ico",
+    logo: SITE + "/favicon.svg",
     type: "anime",
     version: "1.1.0",
   };
@@ -87,15 +86,15 @@ function _stripHtml(html) {
 }
 
 var CATALOG_QUERY =
-  "query CatalogAnime($filter: AnimeCatalogFilterInput,$sort: [AnimeSortInput!], $limit: Int,$offset: Int) {" +
-  " catalogAnime(filter: $filter, sort:$sort, limit: $limit, offset:$offset) {" +
+  "query CatalogAnime($filter: AnimeCatalogFilterInput, $sort: [AnimeSortInput!], $limit: Int, $offset: Int) {" +
+  " catalogAnime(filter: $filter, sort: $sort, limit: $limit, offset: $offset) {" +
   "  items { id anilistId titleRomaji titleEnglish coverImage bannerImage format status season seasonYear startDateYear averageScore isAdult episodeCount genres }" +
   " }" +
   "}";
 
 var DETAIL_QUERY =
-  "query AnimeDetailBase($id: String,$anilistId: Int) {" +
-  " anime(id: $id, anilistId:$anilistId) {" +
+  "query AnimeDetailBase($id: String, $anilistId: Int) {" +
+  " anime(id: $id, anilistId: $anilistId) {" +
   "  id anilistId malId titleRomaji titleEnglish coverImage bannerImage backdropUrl" +
   "  description episodeCount status isAdult duration genres format seasonYear season averageScore studios" +
   " }" +
@@ -176,30 +175,48 @@ function search(query, page, opts) {
 // ── Detail + episodes ────────────────────────────────────────────────────────
 function getDetail(url, opts) {
   var slug = String(url || "").trim();
-  if (!slug) return Promise.reject(new Error("AnimeX: empty id"));
+  if (!slug) return Promise.reject(new Error("AniStream: empty id"));
   return Promise.all([
     _gql(DETAIL_QUERY, { id: slug }),
-    _json(EPISODES_BASE + "/episodes?id=" + encodeURIComponent(slug)),
+    _json(REST_BASE + "/episodes?id=" + encodeURIComponent(slug)),
   ]).then(function (res) {
     var anime = (res[0] && res[0].anime) || {};
     var rawEps = Array.isArray(res[1]) ? res[1] : [];
     var episodes = [];
     var subCount = 0;
     var dubCount = 0;
+
     for (var i = 0; i < rawEps.length; i++) {
       var ep = rawEps[i];
       if (!ep) continue;
       if (ep.hasSub) subCount++;
       if (ep.hasDub) dubCount++;
+
+      var epNum = Number(ep.number);
+      var epTitle =
+        (ep.titles && (ep.titles.en || ep.titles["x-jat"] || ep.titles.ja)) ||
+        ep.title ||
+        "Episode " + epNum;
+      var epImg = ep.img || ep.thumbnail || ep.image || null;
+
       episodes.push({
-        id: slug + "|" + ep.number,
-        number: Number(ep.number),
-        title:
-          (ep.titles && (ep.titles.en || ep.titles["x-jat"])) ||
-          "Episode " + ep.number,
-        url: "animex://" + slug + "|" + ep.number,
+        id: "sub:" + epNum,
+        number: epNum,
+        title: epTitle,
+        url: "anistream://" + slug + "|" + epNum,
+        thumbnail: epImg,
+        image: epImg,
+        cover: epImg,
+        description: ep.description || "",
+        overview: ep.description || "",
+        isFiller: Boolean(ep.isFiller),
+        filler: Boolean(ep.isFiller),
+        duration: ep.length ? Number(ep.length) : undefined,
+        rating: ep.rating ? Number(ep.rating) : undefined,
+        airDate: ep.airDateUtc || null,
       });
     }
+
     return {
       id: anime.id || slug,
       title: anime.titleEnglish || anime.titleRomaji || slug,
@@ -213,7 +230,8 @@ function getDetail(url, opts) {
       type: "anime",
       sourceId: SOURCE_ID,
       year: anime.seasonYear || null,
-      malId: anime.malId ? Number(anime.malId) : null,
+      malId: anime.malId ? parseInt(anime.malId, 10) : null,
+      anilistId: anime.anilistId ? parseInt(anime.anilistId, 10) : null,
       episodes: episodes,
       subCount: subCount || episodes.length,
       dubCount: dubCount,
@@ -231,23 +249,52 @@ function getEpisodes(url, opts) {
 function _parseSubs(tracks) {
   var out = [];
   if (!Array.isArray(tracks)) return out;
+  var hasDefault = false;
   for (var i = 0; i < tracks.length; i++) {
     var t = tracks[i];
-    if (!t || !t.url || !t.label) continue;
-    if (String(t.url).indexOf("thumbnails.vtt") !== -1) continue;
+    if (!t || !t.url) continue;
+    var u = String(t.url);
+    if (u.indexOf("thumbnails.vtt") !== -1) continue;
+    if (t.kind && t.kind !== "captions" && t.kind !== "subtitles") continue;
+    var label = t.label || t.lang || "Sub";
+    var isDef = Boolean(t["default"]);
+    if (isDef) hasDefault = true;
     out.push({
-      url: t.url,
-      lang: t.lang || String(t.label).toLowerCase(),
-      label: t.label,
-      default: Boolean(t.default),
+      url: u,
+      lang: label,
+      label: label,
+      format: /\.srt(\?|$)/i.test(u) ? "srt" : "vtt",
+      default: isDef,
     });
+  }
+  if (!hasDefault && out.length) {
+    for (var j = 0; j < out.length; j++) {
+      if (String(out[j].label).toLowerCase().indexOf("eng") !== -1) {
+        out[j]["default"] = true;
+        hasDefault = true;
+        break;
+      }
+    }
+    if (!hasDefault) out[0]["default"] = true;
   }
   return out;
 }
 
+function _copySubs(tracks) {
+  return tracks.map(function (t) {
+    return {
+      url: t.url,
+      lang: t.lang,
+      label: t.label,
+      format: t.format || "vtt",
+      default: Boolean(t["default"]),
+    };
+  });
+}
+
 function _fetchProvider(slug, epNum, kind, providerId) {
   var u =
-    SOURCES_BASE +
+    REST_BASE +
     "/sources?id=" +
     encodeURIComponent(slug) +
     "&epNum=" +
@@ -260,7 +307,16 @@ function _fetchProvider(slug, epNum, kind, providerId) {
     .then(function (data) {
       if (!data || !Array.isArray(data.sources) || !data.sources.length)
         return [];
-      var hdr = data.headers || {};
+      var hdr = {
+        "User-Agent": UA,
+        Origin: "https://megaplay.buzz",
+        Referer: "https://megaplay.buzz/",
+      };
+      if (data.headers) {
+        for (var k in data.headers) {
+          if (data.headers[k]) hdr[k] = data.headers[k];
+        }
+      }
       var subs = _parseSubs(data.tracks);
       var out = [];
       for (var i = 0; i < data.sources.length; i++) {
@@ -269,7 +325,7 @@ function _fetchProvider(slug, epNum, kind, providerId) {
         out.push({
           url: s.url,
           quality: (s.quality || "auto") + " (" + providerId + ")",
-          container: "hls",
+          container: /\.m3u8(\?|$)/i.test(s.url) ? "hls" : "mp4",
           headers: hdr,
           kind: kind,
           audioLang: kind === "dub" ? "en" : "ja",
@@ -284,57 +340,64 @@ function _fetchProvider(slug, epNum, kind, providerId) {
 }
 
 function getVideoSources(episodeUrl) {
-  var raw = String(episodeUrl || "").replace("animex://", "");
+  var raw = String(episodeUrl || "").replace("anistream://", "");
   var cut = raw.indexOf("|");
-  if (cut < 0) return Promise.reject(new Error("AnimeX: bad episode url"));
+  if (cut < 0) return Promise.reject(new Error("AniStream: bad episode url"));
   var slug = raw.slice(0, cut);
   var epNum = raw.slice(cut + 1);
   if (!slug || !epNum)
-    return Promise.reject(new Error("AnimeX: bad episode params"));
+    return Promise.reject(new Error("AniStream: bad episode params"));
 
-  var providers = ["yuki", "sora"];
-  var subJobs = providers.map(function (p) {
-    return _fetchProvider(slug, epNum, "sub", p);
-  });
-  var dubJobs = providers.map(function (p) {
-    return _fetchProvider(slug, epNum, "dub", p);
-  });
-
-  return Promise.all(subJobs.concat(dubJobs)).then(function (arrs) {
-    var subs = [];
-    var dubs = [];
+  return Promise.all([
+    _fetchProvider(slug, epNum, "sub", "yuki"),
+    _fetchProvider(slug, epNum, "sub", "zuna"),
+    _fetchProvider(slug, epNum, "dub", "yuki"),
+  ]).then(function (arrs) {
+    var subs = (arrs[0] || []).concat(arrs[1] || []);
+    var dubs = arrs[2] || [];
     var borrowedTracks = [];
 
-    for (var i = 0; i < arrs.length; i++) {
-      var list = arrs[i] || [];
-      for (var j = 0; j < list.length; j++) {
-        var item = list[j];
-        if (item.kind === "sub") {
-          subs.push(item);
-          if (
-            !borrowedTracks.length &&
-            item.subtitles &&
-            item.subtitles.length
-          ) {
-            borrowedTracks = item.subtitles;
-          }
-        } else {
-          dubs.push(item);
-        }
+    for (var i = 0; i < subs.length; i++) {
+      if (subs[i].subtitles && subs[i].subtitles.length) {
+        borrowedTracks = subs[i].subtitles;
+        break;
       }
     }
 
-    // If dub streams came back without subtitle tracks, borrow them from sub.
-    if (borrowedTracks.length) {
+    var applyBorrowed = function (tracks) {
+      if (!tracks || !tracks.length) return;
       for (var d = 0; d < dubs.length; d++) {
         if (!dubs[d].subtitles || !dubs[d].subtitles.length) {
-          dubs[d].subtitles = borrowedTracks;
+          dubs[d].subtitles = _copySubs(tracks);
         }
       }
+    };
+
+    if (borrowedTracks.length) {
+      applyBorrowed(borrowedTracks);
+      var all = subs.concat(dubs);
+      if (!all.length) throw new Error("AniStream: no playable sources");
+      return all;
+    }
+
+    if (dubs.length) {
+      return _fetchProvider(slug, epNum, "sub", "yuki").then(
+        function (retrySubs) {
+          for (var r = 0; r < retrySubs.length; r++) {
+            if (retrySubs[r].subtitles && retrySubs[r].subtitles.length) {
+              applyBorrowed(retrySubs[r].subtitles);
+              break;
+            }
+          }
+          var all = subs.concat(dubs);
+          if (!all.length) throw new Error("AniStream: no playable sources");
+          return all;
+        },
+      );
     }
 
     var out = subs.concat(dubs);
-    if (!out.length) throw new Error("AnimeX: no playable sources");
+    if (!out.length) throw new Error("AniStream: no playable sources");
     return out;
   });
 }
