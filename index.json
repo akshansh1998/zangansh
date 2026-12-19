@@ -19,6 +19,16 @@
       "lang": "en",
       "file": "providers/anistream.js",
       "nsfw": false
+    },
+    {
+        "id": "anikoto",
+        "name": "AniKoto",
+        "version": "1.0.9",
+        "type": "anime",
+        "lang": "en",
+        "file": "providers/anikoto.js",
+        "logo": "icons/anikoto.png",
+        "nsfw": false
     }
   ]
 }
