@@ -1,7 +1,7 @@
 // AniStream — Anime source. Site: https://anistream.one
 // Catalog/details via graphql.animex.one; episodes & direct sources via
-// api.anistream.one (yuki + zuna for sub; yuki + ciro for dub, with
-// sub-to-dub subtitle fallback and diagnostic logs).
+// api.anistream.one (yuki for sub/dub, zuna as sub fallback, with sub-to-dub
+// subtitle fallback).
 
 var SOURCE_ID =
   typeof __SOURCE_ID !== "undefined" && __SOURCE_ID
@@ -22,7 +22,7 @@ function getInfo() {
     baseUrl: SITE,
     logo: SITE + "/favicon.svg",
     type: "anime",
-    version: "1.1.6-debug",
+    version: "1.1.7",
   };
 }
 
@@ -285,14 +285,6 @@ function _copySubs(tracks) {
   });
 }
 
-function _logFallback(msg, payload) {
-  try {
-    console.log(
-      "[zangetsu-sub-fallback] " + msg + " " + JSON.stringify(payload),
-    );
-  } catch (e) {}
-}
-
 function _fetchProvider(slug, epNum, kind, providerId) {
   var u =
     REST_BASE +
@@ -306,20 +298,12 @@ function _fetchProvider(slug, epNum, kind, providerId) {
     encodeURIComponent(providerId);
   return _json(u)
     .then(function (data) {
-      if (!data || !Array.isArray(data.sources) || !data.sources.length) {
-        _logFallback("empty-sources", {
-          slug: slug,
-          epNum: epNum,
-          kind: kind,
-          providerId: providerId,
-        });
+      if (!data || !Array.isArray(data.sources) || !data.sources.length)
         return [];
-      }
-      var isCiro = providerId === "ciro";
       var hdr = {
         "User-Agent": UA,
-        Origin: isCiro ? "https://vidcloud.se" : "https://megaplay.buzz",
-        Referer: isCiro ? "https://vidcloud.se/" : "https://megaplay.buzz/",
+        Origin: "https://megaplay.buzz",
+        Referer: "https://megaplay.buzz/",
       };
       if (data.headers) {
         for (var k in data.headers) {
@@ -327,17 +311,6 @@ function _fetchProvider(slug, epNum, kind, providerId) {
         }
       }
       var subs = _parseSubs(data.tracks);
-      _logFallback("fetched", {
-        slug: slug,
-        epNum: epNum,
-        kind: kind,
-        providerId: providerId,
-        sources: data.sources.length,
-        tracks: subs.length,
-        sampleSub: subs[0]
-          ? { format: subs[0].format, lang: subs[0].lang, url: subs[0].url }
-          : null,
-      });
       var out = [];
       for (var i = 0; i < data.sources.length; i++) {
         var s = data.sources[i];
@@ -354,14 +327,7 @@ function _fetchProvider(slug, epNum, kind, providerId) {
       }
       return out;
     })
-    .catch(function (err) {
-      _logFallback("fetch-error", {
-        slug: slug,
-        epNum: epNum,
-        kind: kind,
-        providerId: providerId,
-        err: String(err),
-      });
+    .catch(function () {
       return [];
     });
 }
@@ -379,10 +345,9 @@ function getVideoSources(episodeUrl) {
     _fetchProvider(slug, epNum, "sub", "yuki"),
     _fetchProvider(slug, epNum, "sub", "zuna"),
     _fetchProvider(slug, epNum, "dub", "yuki"),
-    _fetchProvider(slug, epNum, "dub", "ciro"),
   ]).then(function (arrs) {
     var subs = (arrs[0] || []).concat(arrs[1] || []);
-    var dubs = (arrs[2] || []).concat(arrs[3] || []);
+    var dubs = arrs[2] || [];
     var borrowedTracks = [];
 
     for (var i = 0; i < subs.length; i++) {
@@ -392,75 +357,40 @@ function getVideoSources(episodeUrl) {
       }
     }
 
-    var applyBorrowed = function (tracks, source) {
+    var applyBorrowed = function (tracks) {
       if (!tracks || !tracks.length) return;
-      var applied = 0;
       for (var d = 0; d < dubs.length; d++) {
         if (!dubs[d].subtitles || !dubs[d].subtitles.length) {
           dubs[d].subtitles = _copySubs(tracks);
-          applied++;
         }
       }
-      _logFallback("borrowed", {
-        source: source,
-        tracks: tracks.length,
-        dubStreamsUpdated: applied,
-        totalDubStreams: dubs.length,
-      });
-    };
-
-    var finalize = function (all) {
-      _logFallback("summary", {
-        slug: slug,
-        epNum: epNum,
-        subCounts: subs.map(function (s) {
-          return s.subtitles ? s.subtitles.length : 0;
-        }),
-        dubCounts: dubs.map(function (d) {
-          return d.subtitles ? d.subtitles.length : 0;
-        }),
-      });
-      if (!all.length) throw new Error("AniStream: no playable sources");
-      return all;
     };
 
     if (borrowedTracks.length) {
-      applyBorrowed(borrowedTracks, "initial-sub");
-      return finalize(subs.concat(dubs));
+      applyBorrowed(borrowedTracks);
+      var all = subs.concat(dubs);
+      if (!all.length) throw new Error("AniStream: no playable sources");
+      return all;
     }
 
     if (dubs.length) {
-      _logFallback("retry-sub-start", {
-        slug: slug,
-        epNum: epNum,
-        dubStreams: dubs.length,
-      });
       return _fetchProvider(slug, epNum, "sub", "yuki").then(
         function (retrySubs) {
-          var found = null;
           for (var r = 0; r < retrySubs.length; r++) {
             if (retrySubs[r].subtitles && retrySubs[r].subtitles.length) {
-              found = retrySubs[r].subtitles;
+              applyBorrowed(retrySubs[r].subtitles);
               break;
             }
           }
-          if (found) {
-            applyBorrowed(found, "retry-yuki-sub");
-          } else {
-            _logFallback("borrow-skipped", {
-              reason: "no-sub-tracks-after-retry",
-              dubStreams: dubs.length,
-            });
-          }
-          return finalize(subs.concat(dubs));
+          var all = subs.concat(dubs);
+          if (!all.length) throw new Error("AniStream: no playable sources");
+          return all;
         },
       );
     }
 
-    _logFallback("borrow-skipped", {
-      reason: "no-dub-streams",
-      subStreams: subs.length,
-    });
-    return finalize(subs.concat(dubs));
+    var out = subs.concat(dubs);
+    if (!out.length) throw new Error("AniStream: no playable sources");
+    return out;
   });
 }

@@ -2,6 +2,15 @@
 
 All notable changes to the **Zangansh** Zangetsu provider repository are documented in this file.
 
+## [1.1.7] — 2026-12-20
+
+### Removed
+- **Unsupported `ciro` query:** Removed `providerId=ciro` and its embed-header branch from `providers/anistream.js` after `/rest/api/sources` returned `404`.
+- **Temporary fallback debug logs:** Removed `[zangetsu-sub-fallback]` logging from `providers/anistream.js`.
+
+### Changed
+- Bumped `animex` and `anistream` to `1.1.7` in `index.json` and both provider `getInfo()` functions.
+
 ## [1.1.5] — 2026-12-19
 
 ### Fixed
@@ -17,7 +26,6 @@ All notable changes to the **Zangansh** Zangetsu provider repository are documen
 
 ### Fixed
 - **AnimeX episodes Origin/Referer mismatch:** changed the return body of both sources.
-
 
 ## [1.1.1] — 2026-12-19
 

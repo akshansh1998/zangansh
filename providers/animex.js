@@ -23,7 +23,7 @@ function getInfo() {
     baseUrl: SITE,
     logo: SITE + "/favicon.ico",
     type: "anime",
-    version: "1.1.5",
+    version: "1.1.7",
   };
 }
 
@@ -87,15 +87,15 @@ function _stripHtml(html) {
 }
 
 var CATALOG_QUERY =
-  "query CatalogAnime($filter: AnimeCatalogFilterInput, $sort: [AnimeSortInput!], $limit: Int, $offset: Int) {" +
-  " catalogAnime(filter: $filter, sort: $sort, limit: $limit, offset: $offset) {" +
+  "query CatalogAnime($filter: AnimeCatalogFilterInput,$sort: [AnimeSortInput!], $limit: Int,$offset: Int) {" +
+  " catalogAnime(filter: $filter, sort:$sort, limit: $limit, offset:$offset) {" +
   "  items { id anilistId titleRomaji titleEnglish coverImage bannerImage format status season seasonYear startDateYear averageScore isAdult episodeCount genres }" +
   " }" +
   "}";
 
 var DETAIL_QUERY =
-  "query AnimeDetailBase($id: String, $anilistId: Int) {" +
-  " anime(id: $id, anilistId: $anilistId) {" +
+  "query AnimeDetailBase($id: String,$anilistId: Int) {" +
+  " anime(id: $id, anilistId:$anilistId) {" +
   "  id anilistId malId titleRomaji titleEnglish coverImage bannerImage backdropUrl" +
   "  description episodeCount status isAdult duration genres format seasonYear season averageScore studios" +
   " }" +
@@ -239,6 +239,12 @@ function getEpisodes(url, opts) {
   });
 }
 
+function _subFormat(u) {
+  if (/\.ass(\?|$)/i.test(u)) return "ass";
+  if (/\.srt(\?|$)/i.test(u)) return "srt";
+  return "vtt";
+}
+
 function _parseSubs(tracks) {
   var out = [];
   if (!Array.isArray(tracks)) return out;
@@ -256,7 +262,7 @@ function _parseSubs(tracks) {
       url: u,
       lang: label,
       label: label,
-      format: /\.srt(\?|$)/i.test(u) ? "srt" : "vtt",
+      format: _subFormat(u),
       default: isDef,
     });
   }
@@ -279,7 +285,7 @@ function _copySubs(tracks) {
       url: t.url,
       lang: t.lang,
       label: t.label,
-      format: t.format || "vtt",
+      format: t.format || _subFormat(t.url),
       default: Boolean(t["default"]),
     };
   });
