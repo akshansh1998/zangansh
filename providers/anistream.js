@@ -1,7 +1,7 @@
 // AniStream — Anime source. Site: https://anistream.one
 // Catalog/details via graphql.animex.one; episodes & direct sources via
 // api.anistream.one (yuki for sub/dub, zuna as sub fallback, with sub-to-dub
-// subtitle fallback and full per-episode metadata).
+// subtitle fallback).
 
 var SOURCE_ID =
   typeof __SOURCE_ID !== "undefined" && __SOURCE_ID
@@ -22,7 +22,7 @@ function getInfo() {
     baseUrl: SITE,
     logo: SITE + "/favicon.svg",
     type: "anime",
-    version: "1.1.0",
+    version: "1.1.5",
   };
 }
 
@@ -101,19 +101,19 @@ var DETAIL_QUERY =
   "}";
 
 function _card(it) {
+  var yr = it.startDateYear != null ? it.startDateYear : it.seasonYear;
   return {
-    id: it.id,
-    title: it.titleEnglish || it.titleRomaji || it.id,
-    cover: _pickCover(it.coverImage),
-    url: it.id,
+    id: String(it.id),
+    title: String(it.titleEnglish || it.titleRomaji || it.id),
+    cover: _pickCover(it.coverImage) ? String(_pickCover(it.coverImage)) : null,
+    url: String(it.id),
     type: "anime",
-    sourceId: SOURCE_ID,
-    year: it.startDateYear || it.seasonYear || null,
+    sourceId: String(SOURCE_ID),
+    year: yr != null ? String(yr) : null,
     rating: it.averageScore ? Math.round(it.averageScore) / 10 : 0,
   };
 }
 
-// ── Listings ─────────────────────────────────────────────────────────────────
 function _catalogList(sortField, limit) {
   return _gql(CATALOG_QUERY, {
     filter: {},
@@ -172,7 +172,6 @@ function search(query, page, opts) {
     });
 }
 
-// ── Detail + episodes ────────────────────────────────────────────────────────
 function getDetail(url, opts) {
   var slug = String(url || "").trim();
   if (!slug) return Promise.reject(new Error("AniStream: empty id"));
@@ -192,39 +191,39 @@ function getDetail(url, opts) {
       if (ep.hasSub) subCount++;
       if (ep.hasDub) dubCount++;
 
-      var epNum = Number(ep.number);
+      var epNum = parseInt(ep.number, 10) || i + 1;
       var epTitle =
         (ep.titles && (ep.titles.en || ep.titles["x-jat"] || ep.titles.ja)) ||
         ep.title ||
         "Episode " + epNum;
-      var epImg = ep.img || ep.thumbnail || ep.image || null;
 
-    episodes.push({
-        id: 'sub:' + epNum,
+      episodes.push({
+        id: "sub:" + epNum,
         number: epNum,
         title: String(epTitle),
-        url: 'anistream://' + slug + '|' + epNum, 
-        });
+        url: "anistream://" + slug + "|" + epNum,
+      });
     }
+
     return {
-        id: String(slug),
-        title: String(anime.titleEnglish || anime.titleRomaji || slug),
-        cover: _pickCover(anime.coverImage)
-            ? String(_pickCover(anime.coverImage))
-            : null,
-        url: String(slug),
-        description: String(_stripHtml(anime.description)),
-        status: String(anime.status || "unknown"),
-        genres: Array.isArray(anime.genres) ? anime.genres.map(String) : [],
-        studios: [],
-        type: "anime",
-        sourceId: String(SOURCE_ID),
-        year: anime.seasonYear ? parseInt(anime.seasonYear, 10) : null,
-        malId: anime.malId ? parseInt(anime.malId, 10) : null,
-        episodes: episodes,
-        subCount: subCount || episodes.length,
-        dubCount: dubCount,
-        };
+      id: String(slug),
+      title: String(anime.titleEnglish || anime.titleRomaji || slug),
+      cover: _pickCover(anime.coverImage)
+        ? String(_pickCover(anime.coverImage))
+        : null,
+      url: String(slug),
+      description: String(_stripHtml(anime.description)),
+      status: String(anime.status || "unknown"),
+      genres: Array.isArray(anime.genres) ? anime.genres.map(String) : [],
+      studios: [],
+      type: "anime",
+      sourceId: String(SOURCE_ID),
+      year: anime.seasonYear != null ? String(anime.seasonYear) : null,
+      malId: anime.malId ? parseInt(anime.malId, 10) : null,
+      episodes: episodes,
+      subCount: subCount || episodes.length,
+      dubCount: dubCount,
+    };
   });
 }
 
@@ -234,7 +233,6 @@ function getEpisodes(url, opts) {
   });
 }
 
-// ── Streams ──────────────────────────────────────────────────────────────────
 function _parseSubs(tracks) {
   var out = [];
   if (!Array.isArray(tracks)) return out;

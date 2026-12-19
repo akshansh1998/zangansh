@@ -2,6 +2,16 @@
 
 All notable changes to the **Zangansh** Zangetsu provider repository are documented in this file.
 
+## [1.1.5] — 2026-12-19
+
+### Fixed
+- **MediaDetail JSON deserialization (`type 'int' is not a subtype of type 'String?'`):** Cast `year` to `String` (or `null`) in `getDetail()` and `_card()` across `providers/animex.js` and `providers/anistream.js`, matching `anikage.js` and `anikoto.js`.
+- **String/number normalization:** Coerced `id`, `title`, `cover`, `url`, `description`, `status`, `genres`, and `sourceId` to strict types and stripped unused episode metadata keys so `_$MediaDetailFromJson` does not reject the payload.
+- **AnimeX episode fetch headers:** Kept `Origin: https://anistream.one` and `Referer: https://anistream.one/` on `api.anistream.one/rest/api/episodes` calls.
+- **Syntax & dub subtitle fallback:** Verified clean ES5 evaluation (`node -c`), `format: 'vtt'`/`'srt'` track metadata, English default fallback, and single retry on `yuki` sub when dub streams omit subtitles.
+
+### Changed
+- Bumped `version` to `1.1.5` in `index.json`, `providers/animex.js`, and `providers/anistream.js`.
 
 ## [1.1.2] — 2026-12-19
 
