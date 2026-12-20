@@ -14,7 +14,7 @@ Custom JavaScript streaming provider repository for the **Zangetsu** app. Source
 | Source | ID | Type | Lang | Version | Direct Servers | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | [AnimeX](https://github.com/akshansh1998/zangansh/blob/main/providers/animex.js) | `animex` | Anime | en | 1.1.7 | `yuki`, `sora` | Sub & Dub HLS + VTT subtitle fallback |
-| [AniStream](https://github.com/akshansh1998/zangansh/blob/main/providers/anistream.js) | `anistream` | Anime | en | 1.1.7 | `yuki`, `zuna` | Sub & Dub (`zuna` sub fallback) + VTT subtitle fallback (`ciro` removed) |
+| [AniStream](https://github.com/akshansh1998/zangansh/blob/main/providers/anistream.js) | `anistream` | Anime | en | 1.1.7 | `yuki`, `zuna` | Sub & Dub (`zuna` sub fallback) + VTT subtitle fallback |
 | [AniKoto](https://github.com/akshansh1998/zangansh/blob/main/providers/anikoto.js) | `anikoto` | Anime | en | 1.0.9 | HTML/AJAX + embeds | Kept untouched as a reference source in `providers/` |
 
 ## Features
